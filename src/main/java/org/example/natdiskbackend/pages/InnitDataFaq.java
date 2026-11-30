@@ -127,5 +127,21 @@ public class InnitDataFaq implements CommandLineRunner {
                 "Telefon: 26 83 93 19");
         textBlockRepository.save(textBlock11);
 
+        Page homePage = new Page();
+        homePage.setTitle("homePage");
+        TextBlock homepageTextBlock = new TextBlock();
+        homepageTextBlock.setPage(homePage);
+        homepageTextBlock.setText("Natdisk er et funky sted, hvor vi holder nogle seriøst gode fester og dyrker funk'en i alle dens afskygninger. NATDISK fester er dansefester, hvor voksne (fra 40 år og opad) mødes og fester som var fanden løs. Sved på dansegulvet er et adelsmærke.\n" +
+                "\n" +
+                "Musikken er primært funk, soul og disco fra 70'erne og op. Earth Wind & Fire, Stevie Wonder, Michael Jackson, Aretha Franklin, Al Jarreau, Jamiroquai, Incognito og i den dur. Nogle gange har festen et specifikt tema, men det står alt sammen i invitationen.\n" +
+                "\n" +
+                "Vi holder fest flere gange om måneden og på flere forskellige lokationer. Langelinie Pavillonen, Lille Vega, Bartof Station er de foretrukne steder, men vi flytter ofte lidt rundt. Antallet af gæster afhænger af lokationen, men vi går lige fra 225 til 1.000 gæster pr. fest. Det afhænger af lokationen. Hvis du vil inviteres til nogle af disse festbisser, så tilmeld dig medlemsdatabasen via knappen nedenfor. \n" +
+                "\n" +
+                "Du kan også blive medlem af facebookgruppen, hvor der løbende vil komme opdateringer om billetsalg, og info om festerne. \n" +
+                "\n" +
+                "Boom crash, see ya...\n" +
+                "\n");
+        pageRepository.save(homePage);
+        textBlockRepository.save(homepageTextBlock);
     }
 }
