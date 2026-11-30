@@ -30,6 +30,10 @@ public class VenueService {
         if (venue.getName() == null || venue.getName().isBlank()) {
             throw new IllegalArgumentException("Name is required");
         }
+        // Check: no duplicate names
+        if (venueRepository.existsByNameIgnoreCase(venue.getName())){
+            throw new IllegalArgumentException("A Venue with this name already exists");
+        }
         // Check: capacity must be above 0
         if (venue.getCapacity() == null || venue.getCapacity() <= 0) {
             throw new IllegalArgumentException("Capacity must be above 0");

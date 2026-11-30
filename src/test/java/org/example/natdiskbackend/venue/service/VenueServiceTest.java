@@ -114,4 +114,20 @@ class VenueServiceTest {
         // Assert: nothing should have been saved
         verify(venueRepository, never()).save(any());
     }
+
+    /**
+     * Test for rule: venue names must be unique
+     */
+    @Test
+    void create_duplicateName_throwsAndSavesNothing(){
+        // Arrange: pretend "Vega" already exists in the database
+
+        when(venueRepository.existsByNameIgnoreCase("Vega")).thenReturn(true);
+
+        Venue venue =  validVenue();
+
+        // Act + Assert
+        assertThrows(IllegalArgumentException.class, () ->venueService.create(venue));
+        verify(venueRepository, never()).save(any());
+    }
 }
