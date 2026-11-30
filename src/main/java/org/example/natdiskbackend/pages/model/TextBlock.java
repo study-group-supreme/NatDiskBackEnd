@@ -9,6 +9,7 @@ public class TextBlock {
     private int id;
     @Column(length = 2000)
     private String text;
+    private String title;
     @ManyToOne
    @JoinColumn(name = "page_id")
     private Page page;
@@ -42,5 +43,13 @@ public class TextBlock {
 
     public void setPage(Page page) {
         this.page = page;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 }

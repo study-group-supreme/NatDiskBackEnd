@@ -1,13 +1,13 @@
 package org.example.natdiskbackend.pages.controller;
 
+import org.example.natdiskbackend.pages.model.Page;
 import org.example.natdiskbackend.pages.model.TextBlock;
 import org.example.natdiskbackend.pages.service.TextBlockService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
@@ -22,5 +22,11 @@ public class TextBlockRestController {
     public ResponseEntity<TextBlock> postTextBlock(@RequestBody TextBlock textBlock) {
         TextBlock textBlockToBeCreated = textBlockService.createTextBlock(textBlock);
         return new ResponseEntity<>(textBlockToBeCreated, HttpStatus.OK);
+    }
+
+    @GetMapping("/get")
+    public ResponseEntity<List<TextBlock>> getTextBlocksByPageId(@RequestParam int pageId) {
+        List<TextBlock> textBlocks = textBlockService.findTextBlocksByPageId(pageId);
+        return new ResponseEntity<>(textBlocks, HttpStatus.OK);
     }
 }

@@ -30,6 +30,7 @@ public class InnitDataFaq implements CommandLineRunner {
                 "Natdisk er en familiedrevet virksomhed og vi har i samlet flok snart afholdt\n" +
                 "Natdiskfester siden 2009. Det er vores hjertebarn.");
         textBlock1.setPage(faQ);
+        textBlock1.setTitle("Hvad er Natdisk");
         pageRepository.save(faQ);
         textBlockRepository.save(textBlock1);
     }
