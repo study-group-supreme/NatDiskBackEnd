@@ -1,6 +1,8 @@
-package org.example.natdiskbackend.model;
+package org.example.natdiskbackend.pages.model;
 
 import jakarta.persistence.*;
+import org.example.natdiskbackend.model.Page;
+
 
 @Entity
 public class TextBlock {
