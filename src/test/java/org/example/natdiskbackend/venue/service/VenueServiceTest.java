@@ -4,10 +4,12 @@ import org.example.natdiskbackend.address.model.Address;
 import org.example.natdiskbackend.address.model.City;
 import org.example.natdiskbackend.address.repository.AddressRepository;
 import org.example.natdiskbackend.address.repository.CityRepository;
+import org.example.natdiskbackend.venue.dto.CreateVenueDto;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -47,23 +49,17 @@ class VenueServiceTest {
     private VenueService venueService;
 
     /**
-     * A valid Venue for testing
+     * A valid venue DTO for testing
      * @return
      */
-    private Venue validVenue(){
-        City city = new City();
-        city.setZip("2100");
-
-        Address address = new Address();
-        address.setStreetName("Enghavevej");
-        address.setStreetNumber("40");
-        address.setCity(city);
-
-        Venue venue = new Venue();
-        venue.setName("Vega");
-        venue.setCapacity(1500);
-        venue.setAddress(address);
-        return venue;
+    private CreateVenueDto validDto(){
+        CreateVenueDto dto = new CreateVenueDto();
+        dto.setName("Vega");
+        dto.setCapacity(1500);
+        dto.setStreetName("Enghavevej");
+        dto.setStreetNumber("40");
+        dto.setZip("2100");
+        return dto;
     }
 
     /**
@@ -71,13 +67,13 @@ class VenueServiceTest {
      */
     @Test
     void create_ShouldThrow_WithBlankName(){
-        // Arrange: use the valid venue, and break the name
-        Venue venue = validVenue();
-        venue.setName("  ");
+        // Arrange: use the valid dto, and break the name
+        CreateVenueDto dto = validDto();
+        dto.setName("  ");
 
         // Act + Assert: calling create must throw
         assertThrows(IllegalArgumentException.class,
-                () -> venueService.create(venue));
+                () -> venueService.create(dto));
 
         // Assert: nothing should have been saved
         verify(venueRepository, never()).save(any());
@@ -88,13 +84,13 @@ class VenueServiceTest {
      */
     @Test
     void create_ShouldThrow_WithZeroCapacity(){
-        // Arrange: use the valid venue, and break the capacity
-        Venue venue = validVenue();
-        venue.setCapacity(0);
+        // Arrange: use the valid dto, and break the capacity
+        CreateVenueDto dto = validDto();
+        dto.setCapacity(0);
 
         // Act + Assert: calling create must throw
         assertThrows(IllegalArgumentException.class,
-                () -> venueService.create(venue));
+                () -> venueService.create(dto));
 
         // Assert: nothing should have been saved
         verify(venueRepository, never()).save(any());
@@ -105,13 +101,13 @@ class VenueServiceTest {
      */
     @Test
     void create_ShouldThrow_WithNullCapacity(){
-        // Arrange: use the valid venue, and break the capacity
-        Venue venue = validVenue();
-        venue.setCapacity(null);
+        // Arrange: use the valid dto, and break the capacity
+        CreateVenueDto dto = validDto();
+        dto.setCapacity(null);
 
         // Act + Assert: calling create must throw and nothing should have been saved
         assertThrows(IllegalArgumentException.class,
-                () -> venueService.create(venue));
+                () -> venueService.create(dto));
 
         // Assert: nothing should have been saved
         verify(venueRepository, never()).save(any());
@@ -125,10 +121,10 @@ class VenueServiceTest {
         // Arrange: pretend "Vega" already exists in the database
         when(venueRepository.existsByNameIgnoreCase("Vega")).thenReturn(true);
 
-        Venue venue =  validVenue();
+        CreateVenueDto dto = validDto();
 
         // Act + Assert: it throws and nothing is saved
-        assertThrows(IllegalArgumentException.class, () -> venueService.create(venue));
+        assertThrows(IllegalArgumentException.class, () -> venueService.create(dto));
         verify(venueRepository, never()).save(any());
     }
 
@@ -140,25 +136,24 @@ class VenueServiceTest {
         // Arrange: pretend cityRepository.findByZip cannot find a city with this zip
         when(cityRepository.findByZip("2100")).thenReturn(Optional.empty());
 
-        Venue venue = validVenue();
+        CreateVenueDto dto = validDto();
 
         // Act + Assert: it throws and nothing is saved
-        assertThrows(IllegalArgumentException.class, () -> venueService.create(venue));
+        assertThrows(IllegalArgumentException.class, () -> venueService.create(dto));
         verify(venueRepository, never()).save(any());
     }
 
     /**
-     * Test for rule: Address is required
+     * Test for rule: zip is required
      */
     @Test
-    void create_ShouldThrow_WithNullAddress(){
-        // Arrange: use the valid venue, and break the address
-        Venue venue = validVenue();
-        venue.setAddress(null);
+    void create_ShouldThrow_WithBlankZip(){
+        // Arrange: use the valid dto, and break the zip
+        CreateVenueDto dto = validDto();
+        dto.setZip("");
 
         // Act + Assert: calling create must throw
-        assertThrows(IllegalArgumentException.class,
-                () -> venueService.create(venue));
+        assertThrows(IllegalArgumentException.class, () -> venueService.create(dto));
 
         // Assert: nothing should have been saved
         verify(venueRepository, never()).save(any());
@@ -166,24 +161,26 @@ class VenueServiceTest {
 
     @Test
     void create_ShouldSaveActiveVenue_WithValidInput() {
-        // Arrange: the zip exists, and save returns what it is given
+        // Arrange: the zip exists
         City realCity = new City();
         realCity.setId(1);
         realCity.setZip("2100");
-
         when(cityRepository.findByZip("2100")).thenReturn(Optional.of(realCity));
 
-        Venue venue = validVenue();
-        venue.setActive(false); // the service must set it to true, new venues are always active
-        when(venueRepository.save(venue)).thenReturn(venue);
+        CreateVenueDto dto = validDto();
 
         // Act
-        Venue result = venueService.create(venue);
+        venueService.create(dto);
 
-        // Assert
-        assertNotNull(result);
-        assertTrue(result.isActive());
-        assertSame(realCity, result.getAddress().getCity());
-        verify(addressRepository).save(any(Address.class));
+        // Assert: catch the Venue that was passed to save, and check it
+        ArgumentCaptor<Venue> captor = ArgumentCaptor.forClass(Venue.class);
+        verify(venueRepository).save(captor.capture());
+        Venue saved = captor.getValue();
+
+        assertEquals("Vega", saved.getName());
+        assertEquals(1500, saved.getCapacity());
+        assertTrue(saved.isActive());
+        assertSame(realCity, saved.getAddress().getCity());
+        verify(addressRepository).save(saved.getAddress());
     }
 }

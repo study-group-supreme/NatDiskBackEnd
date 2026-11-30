@@ -1,8 +1,10 @@
 package org.example.natdiskbackend.venue.service;
 
+import org.example.natdiskbackend.address.model.Address;
 import org.example.natdiskbackend.address.model.City;
 import org.example.natdiskbackend.address.repository.AddressRepository;
 import org.example.natdiskbackend.address.repository.CityRepository;
+import org.example.natdiskbackend.venue.dto.CreateVenueDto;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.springframework.stereotype.Service;
@@ -26,29 +28,26 @@ public class VenueService {
     }
 
     /**
-     * Helper method to run at the start of create(Venue venue)
+     * Helper method to run at the start of create()
      * Checks if the input given in the frontend form makes sense.
      * Is it filled in, in range, etc.
-     * @param venue
+     * @param
      */
-    private void validate(Venue venue) {
+    private void validate(CreateVenueDto dto) {
         // Check: a name is required
-        if (venue.getName() == null || venue.getName().isBlank()) {
+        if (dto.getName() == null || dto.getName().isBlank()) {
             throw new IllegalArgumentException("Name is required");
         }
         // Check: capacity must be above 0
-        if (venue.getCapacity() == null || venue.getCapacity() <= 0) {
+        if (dto.getCapacity() == null || dto.getCapacity() <= 0) {
             throw new IllegalArgumentException("Capacity must be above 0");
         }
-        // Check: address is required
-        if (venue.getAddress() == null
-                || venue.getAddress().getCity() == null
-                || venue.getAddress().getCity().getZip() == null
-                || venue.getAddress().getCity().getZip().isBlank()) {
-            throw new IllegalArgumentException("Address with zip is required");
+        // Check: zip is required
+        if (dto.getZip() == null || dto.getZip().isBlank()) {
+            throw new IllegalArgumentException("Zip is required");
         }
         // Check: no duplicate names
-        if (venueRepository.existsByNameIgnoreCase(venue.getName())) {
+        if (venueRepository.existsByNameIgnoreCase(dto.getName())) {
             throw new IllegalArgumentException("A Venue with this name already exists");
         }
     }
@@ -57,12 +56,11 @@ public class VenueService {
      * Helper to check if a city can be found with the zip, or throw an error.
      * It fetches a city that create() needs to build the address.
      * Alternatively can be written as a lambda like:
-     * cityRepository.findByZip(venue.zip).orElseThrow(() -> new IllegalArgumentException("Unknown zip: " + venue.zip));
-     * @param venue
+     * cityRepository.findByZip(zip).orElseThrow(() -> new IllegalArgumentException("Unknown zip: " + zip));
+     * @param
      * @return
      */
-    private City readCity(Venue venue){
-        String zip = venue.getAddress().getCity().getZip();
+    private City readCity(String zip){
         Optional<City> foundCity = cityRepository.findByZip(zip);
 
         if (foundCity.isEmpty()){
@@ -73,14 +71,21 @@ public class VenueService {
     }
 
     @Transactional
-    public Venue create(Venue venue) {
-        validate(venue);
-        City city = readCity(venue);
+    public Venue create(CreateVenueDto dto) {
+        validate(dto);
+        City city = readCity(dto.getZip());
 
-        venue.getAddress().setCity(city);
-        addressRepository.save(venue.getAddress());
-        venue.setId(null); // JPA's save method needs a null value to generate a new row and id, later a DTO will have this changed
-        venue.setActive(true);
+        Address address = new Address();
+        address.setStreetName(dto.getStreetName());
+        address.setStreetNumber(dto.getStreetNumber());
+        address.setCity(city);
+        addressRepository.save(address);
+
+        Venue venue = new Venue();
+        venue.setName(dto.getName());
+        venue.setCapacity(dto.getCapacity());
+        venue.setVenueUrl(dto.getVenueUrl());
+        venue.setAddress(address);
         return venueRepository.save(venue);
     }
 }
