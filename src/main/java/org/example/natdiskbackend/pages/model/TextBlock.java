@@ -1,7 +1,7 @@
 package org.example.natdiskbackend.pages.model;
 
 import jakarta.persistence.*;
-import org.example.natdiskbackend.model.Page;
+import org.example.natdiskbackend.pages.model.Page;
 
 
 @Entity
@@ -13,8 +13,9 @@ public class TextBlock {
     private String text;
     private String title;
     @ManyToOne
-   @JoinColumn(name = "page_id")
+    @JoinColumn(name = "page_id")
     private Page page;
+
     public TextBlock() {
     }
 
