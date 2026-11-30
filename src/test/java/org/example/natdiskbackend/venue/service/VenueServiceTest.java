@@ -70,7 +70,7 @@ class VenueServiceTest {
      * Test for rule: name is required
      */
     @Test
-    void create_blankName_throwsAndSavesNothing(){
+    void create_ShouldThrow_WithBlankName(){
         // Arrange: use the valid venue, and break the name
         Venue venue = validVenue();
         venue.setName("  ");
@@ -87,7 +87,7 @@ class VenueServiceTest {
      * Test for rule: capacity is above 0
      */
     @Test
-    void create_zeroCapacity_throwsAndSavesNothing(){
+    void create_ShouldThrow_WithZeroCapacity(){
         // Arrange: use the valid venue, and break the capacity
         Venue venue = validVenue();
         venue.setCapacity(0);
@@ -104,7 +104,7 @@ class VenueServiceTest {
      * Test for rule: capacity may not be null
      */
     @Test
-    void create_nullCapacity_throwsAndSavesNothing(){
+    void create_ShouldThrow_WithNullCapacity(){
         // Arrange: use the valid venue, and break the capacity
         Venue venue = validVenue();
         venue.setCapacity(null);
@@ -121,7 +121,7 @@ class VenueServiceTest {
      * Test for rule: venue names must be unique
      */
     @Test
-    void create_duplicateName_throwsAndSavesNothing(){
+    void create_ShouldThrow_WithDuplicateName(){
         // Arrange: pretend "Vega" already exists in the database
         when(venueRepository.existsByNameIgnoreCase("Vega")).thenReturn(true);
 
@@ -136,7 +136,7 @@ class VenueServiceTest {
      * Test for rule: zipcode must exist
      */
     @Test
-    void create_unknownZip_throwsAndSavesNothing(){
+    void create_ShouldThrow_WithUnknownZip(){
         // Arrange: pretend cityRepository.findByZip cannot find a city with this zip
         when(cityRepository.findByZip("2100")).thenReturn(Optional.empty());
 
@@ -151,7 +151,7 @@ class VenueServiceTest {
      * Test for rule: Address is required
      */
     @Test
-    void create_nullAddress_throwsAndSavesNothing(){
+    void create_ShouldThrow_WithNullAddres(){
         // Arrange: use the valid venue, and break the address
         Venue venue = validVenue();
         venue.setAddress(null);
