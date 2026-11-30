@@ -12,7 +12,7 @@ public class Address {
     @Column(name = "street_name")
     private String streetName;
 
-    @Column(name = "street_number")
+    @Column(name = "street_number", length = 10)
     private String streetNumber;
 
     @ManyToOne

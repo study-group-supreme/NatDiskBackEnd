@@ -8,6 +8,8 @@ public class City {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @Column(length = 10)
     private String zip;
     private String name;
 
