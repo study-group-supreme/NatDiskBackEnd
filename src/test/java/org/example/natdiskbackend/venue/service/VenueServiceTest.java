@@ -12,6 +12,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -121,13 +123,27 @@ class VenueServiceTest {
     @Test
     void create_duplicateName_throwsAndSavesNothing(){
         // Arrange: pretend "Vega" already exists in the database
-
         when(venueRepository.existsByNameIgnoreCase("Vega")).thenReturn(true);
 
         Venue venue =  validVenue();
 
-        // Act + Assert
-        assertThrows(IllegalArgumentException.class, () ->venueService.create(venue));
+        // Act + Assert: it throws and nothing is saved
+        assertThrows(IllegalArgumentException.class, () -> venueService.create(venue));
+        verify(venueRepository, never()).save(any());
+    }
+
+    /**
+     * Test for rule: zipcode must exist
+     */
+    @Test
+    void create_unknownZip_throwsAndSavesNothing(){
+        // Arrange: pretend cityRepository.findByZip cannot find a city with this zip
+        when(cityRepository.findByZip("2100")).thenReturn(Optional.empty());
+
+        Venue venue = validVenue();
+
+        // Act + Assert: it throws and nothing is saved
+        assertThrows(IllegalArgumentException.class, () -> venueService.create(venue));
         verify(venueRepository, never()).save(any());
     }
 }
