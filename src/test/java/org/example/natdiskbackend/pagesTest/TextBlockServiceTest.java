@@ -39,6 +39,27 @@ public class TextBlockServiceTest {
         assertEquals(newTextBlock, result);
         verify(textBlockRepository).save(newTextBlock);
     }
+    @Test
+    void createTextBlock_ThrowsIllegalArgumentException_whenTextBlockTextIsNull(){
+        TextBlock newTextBlock = new TextBlock();
+        newTextBlock.setTitle("Test");
+        newTextBlock.setText(null);
+        newTextBlock.setPage(new Page());
+
+        assertThrows(IllegalArgumentException.class, () -> textBlockService.createTextBlock(newTextBlock));
+
+    }
+    @Test
+    void createTextBlock_ThrowsIllegalArgumentException_whenTextBlockTextIsEmpty(){
+        TextBlock newTextBlock = new TextBlock();
+        newTextBlock.setTitle("Test");
+        newTextBlock.setText("");
+        newTextBlock.setPage(new Page());
+
+        assertThrows(IllegalArgumentException.class, () -> textBlockService.createTextBlock(newTextBlock));
+
+    }
+
 
 
 
