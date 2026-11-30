@@ -7,6 +7,7 @@ public class TextBlock {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
+    @Column(length = 2000)
     private String text;
     @ManyToOne
    @JoinColumn(name = "page_id")

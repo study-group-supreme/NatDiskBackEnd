@@ -1,4 +1,4 @@
-package org.example.natdiskbackend.controller;
+package org.example.natdiskbackend.pages.controller;
 
 import org.example.natdiskbackend.pages.model.TextBlock;
 import org.example.natdiskbackend.pages.service.TextBlockService;
