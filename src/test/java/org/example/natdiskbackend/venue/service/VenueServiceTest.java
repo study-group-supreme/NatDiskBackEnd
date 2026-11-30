@@ -1,8 +1,12 @@
 package org.example.natdiskbackend.venue.service;
 
+import org.example.natdiskbackend.address.model.Address;
+import org.example.natdiskbackend.address.model.City;
 import org.example.natdiskbackend.address.repository.AddressRepository;
 import org.example.natdiskbackend.address.repository.CityRepository;
+import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -38,6 +42,19 @@ class VenueServiceTest {
     @InjectMocks
     private VenueService venueService;
 
+    private Venue validVenue(){
+        City city = new City();
+        city.setZip("2100");
 
+        Address address = new Address();
+        address.setStreetName("Enghavevej");
+        address.setStreetNumber("40");
+        address.setCity(city);
 
+        Venue venue = new Venue();
+        venue.setName("Vega");
+        venue.setCapacity(1500);
+        venue.setAddress(address);
+        return venue;
+    }
 }
