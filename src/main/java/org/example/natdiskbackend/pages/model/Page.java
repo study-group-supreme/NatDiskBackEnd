@@ -1,4 +1,4 @@
-package org.example.natdiskbackend.model;
+package org.example.natdiskbackend.pages.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
