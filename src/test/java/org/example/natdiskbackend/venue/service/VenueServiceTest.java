@@ -13,6 +13,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 
 /**
  * @ExtendWith(MockitoExtension.class) switches Mockito on for this class.
@@ -42,6 +44,10 @@ class VenueServiceTest {
     @InjectMocks
     private VenueService venueService;
 
+    /**
+     * A valid Venue for testing
+     * @return
+     */
     private Venue validVenue(){
         City city = new City();
         city.setZip("2100");
@@ -56,5 +62,22 @@ class VenueServiceTest {
         venue.setCapacity(1500);
         venue.setAddress(address);
         return venue;
+    }
+
+    /**
+     * Test for rule: name is required
+     */
+    @Test
+    void create_blankName_throwsAndSavesNothing(){
+        // Arrange: use the valid venue, and break the name
+        Venue venue = validVenue();
+        venue.setName("  ");
+
+        // Act + Assert: calling create must throw
+        assertThrows(IllegalArgumentException.class,
+                () -> venueService.create(venue));
+
+        // Assert: nothing should have been saved
+        verify(venueRepository, never()).save(any());
     }
 }

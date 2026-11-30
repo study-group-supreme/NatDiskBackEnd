@@ -22,6 +22,10 @@ public class VenueService {
     }
 
     public Venue create(Venue venue){
+        // Rule: a name is required
+        if (venue.getName() == null || venue.getName().isBlank()) {
+            throw new IllegalArgumentException("Name is required");
+        }
         return null;
     }
 }
