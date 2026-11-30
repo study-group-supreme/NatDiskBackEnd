@@ -21,7 +21,11 @@ public class VenueService {
         this.venueRepository = venueRepository;
     }
 
-    public Venue create(Venue venue){
+    /**
+     * Helper method to run at the start of create(Venue venue)
+     * @param venue
+     */
+    private void validate(Venue venue){
         // Check: a name is required
         if (venue.getName() == null || venue.getName().isBlank()) {
             throw new IllegalArgumentException("Name is required");
@@ -30,6 +34,10 @@ public class VenueService {
         if (venue.getCapacity() == null || venue.getCapacity() <= 0) {
             throw new IllegalArgumentException("Capacity must be above 0");
         }
+    }
+
+    public Venue create(Venue venue){
+        validate(venue);
         return null;
     }
 }

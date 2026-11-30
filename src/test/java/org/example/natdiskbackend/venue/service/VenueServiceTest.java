@@ -82,13 +82,30 @@ class VenueServiceTest {
     }
 
     /**
-     * Test for rule: name is required
+     * Test for rule: capacity is above 0
      */
     @Test
     void create_zeroCapacity_throwsAndSavesNothing(){
         // Arrange: use the valid venue, and break the capacity
         Venue venue = validVenue();
         venue.setCapacity(0);
+
+        // Act + Assert: calling create must throw
+        assertThrows(IllegalArgumentException.class,
+                () -> venueService.create(venue));
+
+        // Assert: nothing should have been saved
+        verify(venueRepository, never()).save(any());
+    }
+
+    /**
+     * Test for rule: capacity may not be null
+     */
+    @Test
+    void create_nullCapacity_throwsAndSavesNothing(){
+        // Arrange: use the valid venue, and break the capacity
+        Venue venue = validVenue();
+        venue.setCapacity(null);
 
         // Act + Assert: calling create must throw
         assertThrows(IllegalArgumentException.class,
