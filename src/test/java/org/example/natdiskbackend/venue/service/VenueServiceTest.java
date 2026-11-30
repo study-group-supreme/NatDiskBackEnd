@@ -109,7 +109,7 @@ class VenueServiceTest {
         Venue venue = validVenue();
         venue.setCapacity(null);
 
-        // Act + Assert: calling create must throw
+        // Act + Assert: calling create must throw and nothing should have been saved
         assertThrows(IllegalArgumentException.class,
                 () -> venueService.create(venue));
 
@@ -144,6 +144,23 @@ class VenueServiceTest {
 
         // Act + Assert: it throws and nothing is saved
         assertThrows(IllegalArgumentException.class, () -> venueService.create(venue));
+        verify(venueRepository, never()).save(any());
+    }
+
+    /**
+     * Test for rule: Address is required
+     */
+    @Test
+    void create_nullAddress_throwsAndSavesNothing(){
+        // Arrange: use the valid venue, and break the address
+        Venue venue = validVenue();
+        venue.setAddress(null);
+
+        // Act + Assert: calling create must throw
+        assertThrows(IllegalArgumentException.class,
+                () -> venueService.create(venue));
+
+        // Assert: nothing should have been saved
         verify(venueRepository, never()).save(any());
     }
 }

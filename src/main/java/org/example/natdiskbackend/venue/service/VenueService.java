@@ -39,6 +39,13 @@ public class VenueService {
         if (venue.getCapacity() == null || venue.getCapacity() <= 0) {
             throw new IllegalArgumentException("Capacity must be above 0");
         }
+        // Check: address is required
+        if (venue.getAddress() == null
+                || venue.getAddress().getCity() == null
+                || venue.getAddress().getCity().getZip() == null
+                || venue.getAddress().getCity().getZip().isBlank()) {
+            throw new IllegalArgumentException("Address with zip is required");
+        }
         // Check: no duplicate names
         if (venueRepository.existsByNameIgnoreCase(venue.getName())) {
             throw new IllegalArgumentException("A Venue with this name already exists");
