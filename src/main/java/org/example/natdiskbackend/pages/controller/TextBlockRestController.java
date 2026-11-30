@@ -29,4 +29,8 @@ public class TextBlockRestController {
         List<TextBlock> textBlocks = textBlockService.findTextBlocksByPageId(pageId);
         return new ResponseEntity<>(textBlocks, HttpStatus.OK);
     }
+    @PutMapping("/put/{id}")
+    public ResponseEntity<TextBlock> putTextBlock(@PathVariable int id, @RequestBody TextBlock body) {
+        return ResponseEntity.ok(textBlockService.updateTextBlock(id, body));
+    }
 }

@@ -25,4 +25,13 @@ public class TextBlockService {
     public List<TextBlock> findTextBlocksByPageId(int pageId) {
         return repository.findByPageId(pageId);
     }
+    public TextBlock updateTextBlock(int id, TextBlock updated) {
+        TextBlock existing = repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("TextBlock does not exist"));
+        if (updated.getTitle() != null) {
+            existing.setTitle(updated.getTitle());
+        }
+        existing.setText(updated.getText());
+        return repository.save(existing);
+    }
 }
