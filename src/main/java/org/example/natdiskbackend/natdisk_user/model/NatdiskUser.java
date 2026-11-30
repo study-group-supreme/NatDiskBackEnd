@@ -1,4 +1,4 @@
-package org.example.natdiskbackend.login;
+package org.example.natdiskbackend.natdisk_user.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
