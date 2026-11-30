@@ -6,6 +6,7 @@ import org.example.natdiskbackend.address.repository.CityRepository;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -71,9 +72,15 @@ public class VenueService {
         return foundCity.get();
     }
 
+    @Transactional
     public Venue create(Venue venue) {
         validate(venue);
-        readCity(venue);
-        return null;
+        City city = readCity(venue);
+
+        venue.getAddress().setCity(city);
+        addressRepository.save(venue.getAddress());
+        venue.setId(null); // JPA's save method needs a null value to generate a new row and id, later a DTO will have this changed
+        venue.setActive(true);
+        return venueRepository.save(venue);
     }
 }

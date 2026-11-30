@@ -151,7 +151,7 @@ class VenueServiceTest {
      * Test for rule: Address is required
      */
     @Test
-    void create_ShouldThrow_WithNullAddres(){
+    void create_ShouldThrow_WithNullAddress(){
         // Arrange: use the valid venue, and break the address
         Venue venue = validVenue();
         venue.setAddress(null);
@@ -162,5 +162,28 @@ class VenueServiceTest {
 
         // Assert: nothing should have been saved
         verify(venueRepository, never()).save(any());
+    }
+
+    @Test
+    void create_ShouldSaveActiveVenue_WithValidInput() {
+        // Arrange: the zip exists, and save returns what it is given
+        City realCity = new City();
+        realCity.setId(1);
+        realCity.setZip("2100");
+
+        when(cityRepository.findByZip("2100")).thenReturn(Optional.of(realCity));
+
+        Venue venue = validVenue();
+        venue.setActive(false); // the service must set it to true, new venues are always active
+        when(venueRepository.save(venue)).thenReturn(venue);
+
+        // Act
+        Venue result = venueService.create(venue);
+
+        // Assert
+        assertNotNull(result);
+        assertTrue(result.isActive());
+        assertSame(realCity, result.getAddress().getCity());
+        verify(addressRepository).save(any(Address.class));
     }
 }
