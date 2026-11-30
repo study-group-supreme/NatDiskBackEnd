@@ -18,6 +18,8 @@ public class TextBlockService {
     }
 
     public TextBlock createTextBlock(TextBlock textBlock) {
+        if (textBlock.getText() == null || textBlock.getText().isEmpty())
+            throw new  IllegalArgumentException("Textblock must contains text");
         return repository.save(textBlock);
     }
     public List<TextBlock> findTextBlocksByPageId(int pageId) {
