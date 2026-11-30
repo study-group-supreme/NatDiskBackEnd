@@ -60,7 +60,7 @@ public class VenueService {
      * @param venue
      * @return
      */
-    private City getCity(Venue venue){
+    private City readCity(Venue venue){
         String zip = venue.getAddress().getCity().getZip();
         Optional<City> foundCity = cityRepository.findByZip(zip);
 
@@ -73,7 +73,7 @@ public class VenueService {
 
     public Venue create(Venue venue) {
         validate(venue);
-        getCity(venue);
+        readCity(venue);
         return null;
     }
 }
