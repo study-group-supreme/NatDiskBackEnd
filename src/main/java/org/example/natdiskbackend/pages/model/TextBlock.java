@@ -12,6 +12,7 @@ public class TextBlock {
     @Column(length = 2000)
     private String text;
     private String title;
+    private int sortOrder;
     @ManyToOne
     @JoinColumn(name = "page_id")
     private Page page;
@@ -54,5 +55,13 @@ public class TextBlock {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public int getSortOrder() {
+        return sortOrder;
+    }
+
+    public void setSortOrder(int sortOrder) {
+        this.sortOrder = sortOrder;
     }
 }

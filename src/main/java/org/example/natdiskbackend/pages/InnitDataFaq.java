@@ -21,8 +21,10 @@ public class InnitDataFaq implements CommandLineRunner {
     public void run(String... args) throws Exception {
 
         Page faQ = new Page();
-        faQ.setTitle("faQ");
+        faQ.setTitle("Ofte stillede spørgsmål");
+        faQ.setSlug("faq");
         TextBlock textBlock1 = new TextBlock();
+        textBlock1.setSortOrder(1);
         textBlock1.setText("Natdisk er et danse/festefælleskab, hvor hovedtrykket ligger på funk, soul og disco fra slut 70'erne og opefter. Vi afholder ca. 20-25 fester henover året, ofte på\n" +
                 "forskellige venues. Der er ingen aldersgrænse, men på grund af det valgte musikrepertoire, så er der næsten kun voksne på 40+ (og helt op i 60'erne).\n" +
                 "Det er voksne der fester og de gør det grundigt!\n" +

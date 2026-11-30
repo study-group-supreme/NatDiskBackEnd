@@ -1,9 +1,6 @@
 package org.example.natdiskbackend.pages.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Page {
@@ -11,6 +8,8 @@ public class Page {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
     private String title;
+    @Column(unique = true, nullable = false)
+    private String slug;
 
     public Page() {
     }
@@ -33,5 +32,13 @@ public class Page {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public String getSlug() {
+        return slug;
+    }
+
+    public void setSlug(String slug) {
+        this.slug = slug;
     }
 }
