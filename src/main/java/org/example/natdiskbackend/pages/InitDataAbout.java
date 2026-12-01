@@ -31,8 +31,7 @@ public class InitDataAbout implements CommandLineRunner {
         textBlock1.setSortOrder(1);
         textBlock1.setTitle("Historien om Natdisk");
         textBlock1.setText("""
-                Undertegnede var DJ på Montmartre fra 1981 til 1991, og derefter på Park Cafe (om torsdagen) i 1994 til 2001. Jeg har derfor sandsynligvis spillet RIGTIG meget for dig og dine
-                venner i din ungdom. Og gør det stadig via Natdisk. Tak for det!
+                Undertegnede var DJ på Montmartre fra 1981 til 1991, og derefter på Park Cafe (om torsdagen) i 1994 til 2001. Jeg har derfor sandsynligvis spillet RIGTIG meget for dig og dine venner i din ungdom. Og gør det stadig via Natdisk. Tak for det!
                 
                 Tilbage i nullerne gik undertegnede med en drøm om at genbesøge sit gamle festtempel Montmartre Natdiskotek (Nørregade 41), hvor han fik sin primære musikalske opdragelse. Startende i '78 og så langt ind i 90'erne.
                 Vel, megen snak, men begrænset action.
@@ -50,8 +49,7 @@ public class InitDataAbout implements CommandLineRunner {
                 Og så udvikledes Natdisk-kronjuvelen "WONDERLAND", hvor det hele blandes og DJ'en har én opgave: Få flest muligt til at danse = hits, hits & hits!
                 
                 Efter Coronanedlukningen er vores primære samarbejdspartnere Langelinie Pavillonen, Bartof Cafe, Lille Vega, Food Space CPH, Banegaarden, m.fl.
-                Vi har desuden fået lov til at besøge Aarhus et par gange årligt,
-                hvilket ser ud til at fortsætte.
+                Vi har desuden fået lov til at besøge Aarhus et par gange årligt, hvilket ser ud til at fortsætte.
                 
                 
                 Meget få ting har haft SÅ meget held i sprøjten og kærlighed undervejs. Louise, ungerne og jeg er dybt taknemmelige. TAK!
