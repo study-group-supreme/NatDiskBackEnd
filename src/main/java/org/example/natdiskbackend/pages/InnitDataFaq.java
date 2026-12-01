@@ -22,7 +22,6 @@ public class InnitDataFaq implements CommandLineRunner {
 
         Page faQ = new Page();
         faQ.setTitle("Ofte stillede spørgsmål");
-        faQ.setSlug("faq");
         TextBlock textBlock1 = new TextBlock();
         textBlock1.setSortOrder(1);
         textBlock1.setText("Natdisk er et danse/festefælleskab, hvor hovedtrykket ligger på funk, soul og disco fra slut 70'erne og opefter. Vi afholder ca. 20-25 fester henover året, ofte på\n" +

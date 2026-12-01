@@ -22,7 +22,6 @@ public class InitDataAbout implements CommandLineRunner {
 
         Page aboutUs = new Page();
         aboutUs.setTitle("Historien om Natdisk");
-        aboutUs.setSlug("om-os");
         TextBlock textBlock1 = new TextBlock();
         textBlock1.setSortOrder(1);
         textBlock1.setText("""

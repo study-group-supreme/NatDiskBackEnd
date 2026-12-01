@@ -8,8 +8,6 @@ public class Page {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
     private String title;
-    @Column(unique = true, nullable = false)
-    private String slug;
 
     public Page() {
     }
@@ -34,11 +32,4 @@ public class Page {
         this.title = title;
     }
 
-    public String getSlug() {
-        return slug;
-    }
-
-    public void setSlug(String slug) {
-        this.slug = slug;
-    }
 }
