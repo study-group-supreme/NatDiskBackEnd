@@ -5,9 +5,11 @@ import org.example.natdiskbackend.pages.model.TextBlock;
 import org.example.natdiskbackend.pages.repository.PageRepository;
 import org.example.natdiskbackend.pages.repository.TextBlockRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component
+@Order(1)
 public class InnitDataFaq implements CommandLineRunner {
     private final TextBlockRepository textBlockRepository;
     private final PageRepository pageRepository;
@@ -21,7 +23,7 @@ public class InnitDataFaq implements CommandLineRunner {
     public void run(String... args) throws Exception {
 
         Page faQ = new Page();
-        faQ.setTitle("Ofte stillede spørgsmål");
+        faQ.setTitle("faQ");
         TextBlock textBlock1 = new TextBlock();
         textBlock1.setSortOrder(1);
         textBlock1.setText("Natdisk er et danse/festefælleskab, hvor hovedtrykket ligger på funk, soul og disco fra slut 70'erne og opefter. Vi afholder ca. 20-25 fester henover året, ofte på\n" +
