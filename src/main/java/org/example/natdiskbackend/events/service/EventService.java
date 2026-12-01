@@ -5,6 +5,7 @@ import org.example.natdiskbackend.events.repository.EventRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class EventService {
@@ -22,6 +23,8 @@ public class EventService {
         if (event.getVenue() == null)
             throw new IllegalArgumentException("An event must have a venue assigned");
         return eventRepository.save(event);
-
+    }
+    public List<Event> getAllEvents(){
+        return eventRepository.findAll();
     }
 }
