@@ -64,8 +64,8 @@ public class InitDataAbout implements CommandLineRunner {
                 
                 Musikken var kompromisløs, funky og sjælfuld: Earth, Wind & Fire, Stevie Wonder, Ray Charles, og siden Prince, Aretha Franklin og Michael Jackson dominerede scenen. Mens 80'ernes hits blev mainstream, holdt Montmartre fast i deres egen lyd. Montmartres natdiskotek satte barren højt, og selv jazzpuristerne måtte overgive sig til den nye fest.
                 """);
-        textBlockRepository.save(textBlock1);
         pageRepository.save(aboutUs);
+        textBlockRepository.save(textBlock1);
     }
 
 }
