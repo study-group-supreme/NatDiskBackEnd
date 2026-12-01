@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.junit.jupiter.api.Assertions.*;
@@ -97,5 +98,19 @@ public class EventServiceTest {
         event.setVenue(null);
 
         assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
+    }
+    @Test
+    void getAllEvents_ShouldFindAllEvents() {
+        List<Event> events = List.of(
+                new Event(),
+                new Event());
+
+        when(eventRepository.findAll()).thenReturn(events);
+
+        List<Event> result = eventService.getAllEvents();
+
+        assertEquals(2, result.size());
+        assertEquals(events, result);
+        verify(eventRepository).findAll();
     }
 }
