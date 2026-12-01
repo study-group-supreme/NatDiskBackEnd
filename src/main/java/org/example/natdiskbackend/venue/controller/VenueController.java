@@ -5,10 +5,9 @@ import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.service.VenueService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/venues")
@@ -17,6 +16,15 @@ public class VenueController {
 
     public VenueController(VenueService venueService) {
         this.venueService = venueService;
+    }
+
+    /**
+     * A venue has an active flag. This assumes only active ones are publicly displayed.
+     * @return
+     */
+    @GetMapping
+    public ResponseEntity<List<Venue>> readAllActive() {
+        return ResponseEntity.ok(venueService.readAllActive());
     }
 
     @PostMapping
