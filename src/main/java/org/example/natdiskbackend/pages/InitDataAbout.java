@@ -8,6 +8,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @Order(2)
 public class InitDataAbout implements CommandLineRunner {
@@ -25,6 +27,7 @@ public class InitDataAbout implements CommandLineRunner {
         Page aboutUs = new Page();
         aboutUs.setTitle("om-os");
         TextBlock textBlock1 = new TextBlock();
+        textBlock1.setPage(aboutUs);
         textBlock1.setSortOrder(1);
         textBlock1.setTitle("Historien om Natdisk");
         textBlock1.setText("""
@@ -47,8 +50,7 @@ public class InitDataAbout implements CommandLineRunner {
                 
                 Og så udvikledes Natdisk-kronjuvelen "WONDERLAND", hvor det hele blandes og DJ'en har én opgave: Få flest muligt til at danse = hits, hits & hits!
                 
-                Efter Coronanedlukningen er vores primære samarbejdspartnere Langelinie Pavillonen, Bartof Cafe,
-                Lille Vega, Food Space CPH, Banegaarden, m.fl.
+                Efter Coronanedlukningen er vores primære samarbejdspartnere Langelinie Pavillonen, Bartof Cafe, Lille Vega, Food Space CPH, Banegaarden, m.fl.
                 Vi har desuden fået lov til at besøge Aarhus et par gange årligt,
                 hvilket ser ud til at fortsætte.
                 
@@ -56,6 +58,7 @@ public class InitDataAbout implements CommandLineRunner {
                 Meget få ting har haft SÅ meget held i sprøjten og kærlighed undervejs. Louise, ungerne og jeg er dybt taknemmelige. TAK!
                 """);
         TextBlock textBlock2 = new TextBlock();
+        textBlock2.setPage(aboutUs);
         textBlock2.setSortOrder(2);
         textBlock2.setTitle("Historien om Montmartres Natdiskotek");
         textBlock2.setText("""
@@ -70,6 +73,8 @@ public class InitDataAbout implements CommandLineRunner {
                     Musikken var kompromisløs, funky og sjælfuld: Earth, Wind & Fire, Stevie Wonder, Ray Charles, og siden Prince, Aretha Franklin og Michael Jackson dominerede scenen. Mens 80'ernes hits blev mainstream, holdt Montmartre fast i deres egen lyd. Montmartres natdiskotek satte barren højt, og selv jazzpuristerne måtte overgive sig til den nye fest.
                 """
         );
+        pageRepository.save(aboutUs);
+        textBlockRepository.saveAll(List.of(textBlock1, textBlock2));
     }
 
 }
