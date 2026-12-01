@@ -1,7 +1,7 @@
 package org.example.natdiskbackend.natdisk_user.repository;
 
 import org.example.natdiskbackend.natdisk_user.model.NatdiskUser;
-import org.hibernate.internal.util.Optional;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
