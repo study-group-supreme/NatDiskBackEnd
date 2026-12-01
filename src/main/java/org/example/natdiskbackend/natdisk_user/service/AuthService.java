@@ -1,6 +1,8 @@
 package org.example.natdiskbackend.natdisk_user.service;
 
 import org.example.natdiskbackend.natdisk_user.dto.RegisterRequest;
+import org.example.natdiskbackend.natdisk_user.model.NatdiskUser;
+import org.example.natdiskbackend.natdisk_user.model.Role;
 import org.example.natdiskbackend.natdisk_user.repository.NatdiskUserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -22,7 +24,11 @@ public class AuthService {
     public void register(RegisterRequest request){
         String username = request.username().trim().toLowerCase(Locale.ROOT);
 
-        if(natdiskUserRepository.existsNatdiskUserByUsername(username))
+        if(natdiskUserRepository.existsNatdiskUserByUsername(username)){
+            throw new UsernameAlreadyExistsException;
+        }
+        String hashedPassword = passwordEncoder.encode(request.password());
+        natdiskUserRepository.save(new NatdiskUser(username, hashedPassword, Role.USER));
     }
 
 }
