@@ -21,6 +21,5 @@ public class InnitDataEvents implements CommandLineRunner {
         eventType.setPlaylistUrl("https://open.spotify.com/playlist/5u2Kw2hq38bYijujRRLmOv");
         eventTypeRepository.save(eventType);
     }
-
 }
 
