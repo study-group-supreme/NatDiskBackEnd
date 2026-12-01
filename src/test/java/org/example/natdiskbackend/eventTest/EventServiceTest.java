@@ -45,10 +45,57 @@ public class EventServiceTest {
       assertEquals(event, result);
       verify(eventRepository).save(event);
     }
+    @Test
+    void createEvent_ThrowsIllegalArgumentException_WhenTitleIsNull(){
+        Event event = new Event();
+        event.setDescription("123");
+        event.setEventType(new EventType());
+        event.setSoldOut(false);
+        event.setStartTime(LocalDateTime.parse("2027-12-12T12:12"));
+        event.setTicketLink("1231231");
+        event.setTitle(null);
+        event.setVenue(new Venue());
 
+        assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
+    }
+    @Test
+    void createEvent_ThrowsIllegalArgumentException_WhenTitleIsBlank(){
+        Event event = new Event();
+        event.setDescription("123");
+        event.setEventType(new EventType());
+        event.setSoldOut(false);
+        event.setStartTime(LocalDateTime.parse("2027-12-12T12:12"));
+        event.setTicketLink("1231231");
+        event.setTitle("");
+        event.setVenue(new Venue());
 
+        assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
+    }
+    @Test
+    void createEvent_ThrowsIllegalArgumentException_WhenGetStartTimeIsNotInTheFuture() {
+        Event event = new Event();
+        event.setDescription("123");
+        event.setEventType(new EventType());
+        event.setSoldOut(false);
+        event.setStartTime(LocalDateTime.parse("2025-12-12T12:12"));
+        event.setTicketLink("1231231");
+        event.setTitle("123123");
+        event.setVenue(new Venue());
 
+        assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
 
+    }
+    @Test
+    void createEvent_ThrowsIllegalArgumentException_WhenVenueIsNull(){
+        Event event = new Event();
+        event.setDescription("123");
+        event.setEventType(new EventType());
+        event.setSoldOut(false);
+        event.setStartTime(LocalDateTime.parse("2027-12-12T12:12"));
+        event.setTicketLink("1231231");
+        event.setTitle("1231232");
+        event.setVenue(null);
 
-
+        assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
+    }
 }
