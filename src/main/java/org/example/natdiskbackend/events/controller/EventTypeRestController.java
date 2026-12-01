@@ -5,10 +5,9 @@ import org.example.natdiskbackend.events.service.EventTypeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
@@ -23,5 +22,11 @@ public class EventTypeRestController {
     public ResponseEntity<EventType> postEventType(@RequestBody EventType eventType) {
         EventType eventTypeToBeCreated = eventTypeService.createEventType(eventType);
         return new ResponseEntity<>(eventTypeToBeCreated, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/getEventType")
+    public ResponseEntity<List<EventType>> getAllEventTypes() {
+        List<EventType> allEventTypes = eventTypeService.getAllEventTypes();
+        return new ResponseEntity<>(allEventTypes, HttpStatus.OK);
     }
 }

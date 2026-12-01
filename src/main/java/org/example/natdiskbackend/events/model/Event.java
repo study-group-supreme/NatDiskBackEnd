@@ -13,7 +13,7 @@ public class Event {
     private String title;
     private String description;
     private LocalDateTime startTime;
-    private String TicketLink;
+    private String ticketLink;
     private Boolean isSoldOut;
     @ManyToOne
     @JoinColumn(name = "event_type_id")
@@ -26,7 +26,7 @@ public class Event {
         this.title = title;
         this.description = description;
         this.startTime = startTime;
-        TicketLink = ticketLink;
+        this.ticketLink = ticketLink;
         this.isSoldOut = isSoldOut;
     }
 
@@ -66,11 +66,11 @@ public class Event {
     }
 
     public String getTicketLink() {
-        return TicketLink;
+        return ticketLink;
     }
 
     public void setTicketLink(String ticketLink) {
-        TicketLink = ticketLink;
+        this.ticketLink = ticketLink;
     }
 
     public Boolean getSoldOut() {

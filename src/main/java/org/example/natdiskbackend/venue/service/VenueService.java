@@ -10,6 +10,7 @@ import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -31,6 +32,7 @@ public class VenueService {
      * Helper method to run at the start of create()
      * Checks if the input given in the frontend form makes sense.
      * Is it filled in, in range, etc.
+     *
      * @param
      */
     private void validate(CreateVenueDto dto) {
@@ -57,13 +59,14 @@ public class VenueService {
      * It fetches a city that create() needs to build the address.
      * Alternatively can be written as a lambda like:
      * cityRepository.findByZip(zip).orElseThrow(() -> new IllegalArgumentException("Unknown zip: " + zip));
+     *
      * @param
      * @return
      */
-    private City readCity(String zip){
+    private City readCity(String zip) {
         Optional<City> foundCity = cityRepository.findByZip(zip);
 
-        if (foundCity.isEmpty()){
+        if (foundCity.isEmpty()) {
             throw new IllegalArgumentException("Unknown zip: " + zip);
         }
 
@@ -87,5 +90,10 @@ public class VenueService {
         venue.setVenueUrl(dto.getVenueUrl());
         venue.setAddress(address);
         return venueRepository.save(venue);
+    }
+
+    public List<Venue> getAllActiveVenues(boolean active) {
+        List<Venue> allActiveVenues = venueRepository.findAllByActive(active);
+        return allActiveVenues;
     }
 }
