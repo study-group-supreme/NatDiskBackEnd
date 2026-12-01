@@ -18,25 +18,25 @@ public class TextBlockRestController {
         this.textBlockService = textBlockService;
     }
 
-    @PostMapping("/post")
+    @PostMapping("/postTextBlock")
     public ResponseEntity<TextBlock> postTextBlock(@RequestBody TextBlock textBlock) {
         TextBlock textBlockToBeCreated = textBlockService.createTextBlock(textBlock);
         return new ResponseEntity<>(textBlockToBeCreated, HttpStatus.CREATED);
     }
 
-    @GetMapping("/get")
+    @GetMapping("/getTextBlock")
     public ResponseEntity<List<TextBlock>> getTextBlocksByPageId(@RequestParam int pageId) {
         List<TextBlock> textBlocks = textBlockService.findTextBlocksByPageId(pageId);
         return new ResponseEntity<>(textBlocks, HttpStatus.OK);
     }
 
-    @PutMapping("/put/{id}")
+    @PutMapping("/putTextBlock/{id}")
     public ResponseEntity<TextBlock> putTextBlock(@PathVariable int id, @RequestBody TextBlock body) {
         TextBlock textBlockToBeUpdated = textBlockService.updateTextBlock(id, body);
         return new ResponseEntity<>(textBlockToBeUpdated, HttpStatus.OK);
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/deleteTextBlock/{id}")
     public void deleteTextblock(@PathVariable int id) {
         textBlockService.deleteTextblockByTextBlockId(id);
     }
