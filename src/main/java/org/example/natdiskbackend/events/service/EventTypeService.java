@@ -1,0 +1,22 @@
+package org.example.natdiskbackend.events.service;
+
+import org.example.natdiskbackend.events.model.EventType;
+import org.example.natdiskbackend.events.repository.EventTypeRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class EventTypeService {
+    private EventTypeRepository eventTypeRepository;
+
+    public EventTypeService(EventTypeRepository eventTypeRepository) {
+        this.eventTypeRepository = eventTypeRepository;
+    }
+
+    public EventType createEventType(EventType eventType) {
+        if (eventType.getTitle() == null || eventType.getTitle().isEmpty())
+            throw new IllegalArgumentException("Et tema skal have en title");
+        if (eventType.getDescription() == null || eventType.getDescription().isEmpty())
+            throw new IllegalArgumentException("Et tema skal have en beskrivelse");
+        return eventTypeRepository.save(eventType);
+    }
+}

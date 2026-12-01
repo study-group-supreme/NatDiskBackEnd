@@ -31,7 +31,6 @@ public class Event {
     }
 
     public Event() {
-        
     }
 
     public int getId() {
