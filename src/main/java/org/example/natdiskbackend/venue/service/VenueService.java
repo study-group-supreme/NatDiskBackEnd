@@ -10,6 +10,7 @@ import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -87,5 +88,13 @@ public class VenueService {
         venue.setVenueUrl(dto.getVenueUrl());
         venue.setAddress(address);
         return venueRepository.save(venue);
+    }
+
+    /**
+     * Venue has an active flag. I assume all active venues is for the public display.
+     * @return
+     */
+    public List<Venue> readAllActive() {
+        return venueRepository.findByActiveTrue();
     }
 }

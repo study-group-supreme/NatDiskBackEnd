@@ -14,6 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -182,5 +183,21 @@ class VenueServiceTest {
         assertTrue(saved.isActive());
         assertSame(realCity, saved.getAddress().getCity());
         verify(addressRepository).save(saved.getAddress());
+    }
+
+    /**
+     * Success case test for readAllActive()
+     */
+    @Test
+    void readAllActive_ShouldReturnActiveVenues_FromRepository() {
+        Venue vega = new Venue();
+        vega.setName("Vega");
+
+        when(venueRepository.findByActiveTrue()).thenReturn(List.of(vega));
+
+        List<Venue> result = venueService.readAllActive();
+
+        assertEquals(1, result.size());
+        assertEquals("Vega", result.get(0).getName());
     }
 }
