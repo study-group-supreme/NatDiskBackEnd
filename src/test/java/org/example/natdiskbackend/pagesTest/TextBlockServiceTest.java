@@ -10,6 +10,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Optional;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -39,8 +42,9 @@ public class TextBlockServiceTest {
         assertEquals(newTextBlock, result);
         verify(textBlockRepository).save(newTextBlock);
     }
+
     @Test
-    void createTextBlock_ThrowsIllegalArgumentException_whenTextBlockTextIsNull(){
+    void createTextBlock_ThrowsIllegalArgumentException_whenTextBlockTextIsNull() {
         TextBlock newTextBlock = new TextBlock();
         newTextBlock.setTitle("Test");
         newTextBlock.setText(null);
@@ -49,20 +53,47 @@ public class TextBlockServiceTest {
         assertThrows(IllegalArgumentException.class, () -> textBlockService.createTextBlock(newTextBlock));
 
     }
+
     @Test
-    void createTextBlock_ThrowsIllegalArgumentException_whenTextBlockTextIsEmpty(){
+    void createTextBlock_ThrowsIllegalArgumentException_whenTextBlockTextIsEmpty() {
         TextBlock newTextBlock = new TextBlock();
         newTextBlock.setTitle("Test");
         newTextBlock.setText("");
         newTextBlock.setPage(new Page());
 
         assertThrows(IllegalArgumentException.class, () -> textBlockService.createTextBlock(newTextBlock));
-
     }
 
+    @Test
+    void updateTextBlock_ShouldUpdateTextBlock() {
+        TextBlock textBlockToBeUpdated = new TextBlock();
+        textBlockToBeUpdated.setText("test");
+        textBlockToBeUpdated.setPage(new Page());
+        textBlockToBeUpdated.setTitle("test123");
 
+        when(textBlockRepository.findById(1)).thenReturn(Optional.of(textBlockToBeUpdated));
+        when(textBlockRepository.save(textBlockToBeUpdated)).thenReturn(textBlockToBeUpdated);
 
+        TextBlock updated = new TextBlock();
+        updated.setTitle("123");
+        updated.setText("123");
 
+        TextBlock result = textBlockService.updateTextBlock(1, updated);
 
+        assertEquals("123", result.getTitle());
+        verify(textBlockRepository).save(textBlockToBeUpdated);
+    }
 
+    @Test
+    void deleteTextBlock_ShouldDeleteTextBlock() {
+        TextBlock textBlockToBeDeleted = new TextBlock();
+        textBlockToBeDeleted.setText("123");
+        textBlockToBeDeleted.setTitle("123");
+        textBlockToBeDeleted.setPage(new Page());
+
+        when(textBlockRepository.findById(1)).thenReturn(Optional.of(textBlockToBeDeleted));
+        textBlockService.deleteTextblockByTextBlockId(1);
+        verify(textBlockRepository).findById(1);
+        verify(textBlockRepository).delete(textBlockToBeDeleted);
+    }
 }

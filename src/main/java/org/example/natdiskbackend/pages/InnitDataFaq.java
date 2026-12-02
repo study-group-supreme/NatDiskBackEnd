@@ -5,9 +5,11 @@ import org.example.natdiskbackend.pages.model.TextBlock;
 import org.example.natdiskbackend.pages.repository.PageRepository;
 import org.example.natdiskbackend.pages.repository.TextBlockRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component
+@Order(1)
 public class InnitDataFaq implements CommandLineRunner {
     private final TextBlockRepository textBlockRepository;
     private final PageRepository pageRepository;
@@ -23,6 +25,7 @@ public class InnitDataFaq implements CommandLineRunner {
         Page faQ = new Page();
         faQ.setTitle("faQ");
         TextBlock textBlock1 = new TextBlock();
+        textBlock1.setSortOrder(1);
         textBlock1.setText("Natdisk er et danse/festefælleskab, hvor hovedtrykket ligger på funk, soul og disco fra slut 70'erne og opefter. Vi afholder ca. 20-25 fester henover året, ofte på\n" +
                 "forskellige venues. Der er ingen aldersgrænse, men på grund af det valgte musikrepertoire, så er der næsten kun voksne på 40+ (og helt op i 60'erne).\n" +
                 "Det er voksne der fester og de gør det grundigt!\n" +
@@ -64,7 +67,7 @@ public class InnitDataFaq implements CommandLineRunner {
                 "Især i dagene op til den pågældende fest.");
         textBlockRepository.save(textBlock4);
         TextBlock textBlock5 = new TextBlock();
-        textBlock5.setTitle("Medlemsdatase");
+        textBlock5.setTitle("Medlemsdatabase?");
         textBlock5.setPage(faQ);
         textBlock5.setText("Du kan her på siden tilmelde dig vores \"interne\" medlemsdatabase.\n" +
                 "Der er pt. 15.000 medlemmer. Når du står her, får du ca. én gang pr. måned en invitation til de(n) næste fester(r), inkl. link til forsalgsbilletter. Det er kun via disse invitationer, man får tilsendt link til billetsalget på en given fest.\n" +

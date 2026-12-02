@@ -32,4 +32,9 @@ public class VenueController {
         Venue created = venueService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
+    @GetMapping("/{active}")
+    public ResponseEntity<List<Venue>> getAllActiveVenues(@PathVariable Boolean active){
+        List<Venue> allActiveVenues = venueService.getAllActiveVenues(active);
+        return new ResponseEntity<>(allActiveVenues, HttpStatus.OK);
+    }
 }

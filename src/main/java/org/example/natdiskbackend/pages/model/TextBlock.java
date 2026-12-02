@@ -1,18 +1,22 @@
 package org.example.natdiskbackend.pages.model;
 
 import jakarta.persistence.*;
+import org.example.natdiskbackend.pages.model.Page;
+
 
 @Entity
 public class TextBlock {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
-    @Column(length = 2000)
+    @Column(length = 5000)
     private String text;
     private String title;
+    private int sortOrder;
     @ManyToOne
-   @JoinColumn(name = "page_id")
+    @JoinColumn(name = "page_id")
     private Page page;
+
     public TextBlock() {
     }
 
@@ -51,5 +55,13 @@ public class TextBlock {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public int getSortOrder() {
+        return sortOrder;
+    }
+
+    public void setSortOrder(int sortOrder) {
+        this.sortOrder = sortOrder;
     }
 }
