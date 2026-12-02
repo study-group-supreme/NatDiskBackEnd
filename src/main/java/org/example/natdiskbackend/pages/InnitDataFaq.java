@@ -67,7 +67,7 @@ public class InnitDataFaq implements CommandLineRunner {
                 "Især i dagene op til den pågældende fest.");
         textBlockRepository.save(textBlock4);
         TextBlock textBlock5 = new TextBlock();
-        textBlock5.setTitle("Medlemsdatase");
+        textBlock5.setTitle("Medlemsdatabase?");
         textBlock5.setPage(faQ);
         textBlock5.setText("Du kan her på siden tilmelde dig vores \"interne\" medlemsdatabase.\n" +
                 "Der er pt. 15.000 medlemmer. Når du står her, får du ca. én gang pr. måned en invitation til de(n) næste fester(r), inkl. link til forsalgsbilletter. Det er kun via disse invitationer, man får tilsendt link til billetsalget på en given fest.\n" +
