@@ -12,10 +12,11 @@ import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.example.natdiskbackend.venue.service.VenueService;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
-
+@Order(4)
 @Component
 public class InnitDataVenue implements CommandLineRunner {
    private VenueRepository venueRepository;

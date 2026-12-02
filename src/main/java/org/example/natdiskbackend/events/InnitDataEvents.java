@@ -6,8 +6,9 @@ import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-
+@Order(3)
 @Component
 public class InnitDataEvents implements CommandLineRunner {
     private EventTypeRepository eventTypeRepository;
