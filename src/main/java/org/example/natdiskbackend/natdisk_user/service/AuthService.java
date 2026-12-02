@@ -1,5 +1,6 @@
 package org.example.natdiskbackend.natdisk_user.service;
 
+import org.example.natdiskbackend.exception.UsernameAlreadyExistsException;
 import org.example.natdiskbackend.natdisk_user.dto.RegisterRequest;
 import org.example.natdiskbackend.natdisk_user.model.NatdiskUser;
 import org.example.natdiskbackend.natdisk_user.model.Role;
@@ -25,7 +26,7 @@ public class AuthService {
         String username = request.username().trim().toLowerCase(Locale.ROOT);
 
         if(natdiskUserRepository.existsNatdiskUserByUsername(username)){
-            throw new UsernameAlreadyExistsException;
+            throw new UsernameAlreadyExistsException("Username already exists");
         }
         String hashedPassword = passwordEncoder.encode(request.password());
         natdiskUserRepository.save(new NatdiskUser(username, hashedPassword, Role.USER));
