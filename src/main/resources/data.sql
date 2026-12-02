@@ -1,0 +1,1 @@
+INSERT INTO city (zip, name) VALUES ('2100', 'København Ø'), ('1674', 'København V'), ('8000', 'Aarhus C');
