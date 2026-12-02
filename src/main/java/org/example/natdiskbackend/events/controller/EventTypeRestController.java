@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/eventtype")
 public class EventTypeRestController {
     private EventTypeService eventTypeService;
 
@@ -18,13 +18,13 @@ public class EventTypeRestController {
         this.eventTypeService = eventTypeService;
     }
 
-    @PostMapping("/postEventType")
+    @PostMapping("/post")
     public ResponseEntity<EventType> postEventType(@RequestBody EventType eventType) {
         EventType eventTypeToBeCreated = eventTypeService.createEventType(eventType);
         return new ResponseEntity<>(eventTypeToBeCreated, HttpStatus.CREATED);
     }
 
-    @GetMapping("/getEventType")
+    @GetMapping("/get")
     public ResponseEntity<List<EventType>> getAllEventTypes() {
         List<EventType> allEventTypes = eventTypeService.getAllEventTypes();
         return new ResponseEntity<>(allEventTypes, HttpStatus.OK);

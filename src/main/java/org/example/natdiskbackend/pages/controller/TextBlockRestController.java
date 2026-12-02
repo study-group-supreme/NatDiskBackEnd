@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/textblock")
 public class TextBlockRestController {
     public TextBlockService textBlockService;
 
@@ -18,25 +18,25 @@ public class TextBlockRestController {
         this.textBlockService = textBlockService;
     }
 
-    @PostMapping("/postTextBlock")
+    @PostMapping("/post")
     public ResponseEntity<TextBlock> postTextBlock(@RequestBody TextBlock textBlock) {
         TextBlock textBlockToBeCreated = textBlockService.createTextBlock(textBlock);
         return new ResponseEntity<>(textBlockToBeCreated, HttpStatus.CREATED);
     }
 
-    @GetMapping("/getTextBlock")
+    @GetMapping("/get")
     public ResponseEntity<List<TextBlock>> getTextBlocksByPageId(@RequestParam int pageId) {
         List<TextBlock> textBlocks = textBlockService.findTextBlocksByPageId(pageId);
         return new ResponseEntity<>(textBlocks, HttpStatus.OK);
     }
 
-    @PutMapping("/putTextBlock/{id}")
+    @PutMapping("/put/{id}")
     public ResponseEntity<TextBlock> putTextBlock(@PathVariable int id, @RequestBody TextBlock body) {
         TextBlock textBlockToBeUpdated = textBlockService.updateTextBlock(id, body);
         return new ResponseEntity<>(textBlockToBeUpdated, HttpStatus.OK);
     }
 
-    @DeleteMapping("/deleteTextBlock/{id}")
+    @DeleteMapping("/delete/{id}")
     public void deleteTextblock(@PathVariable int id) {
         textBlockService.deleteTextblockByTextBlockId(id);
     }
