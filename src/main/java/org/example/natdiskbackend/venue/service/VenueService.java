@@ -89,6 +89,7 @@ public class VenueService {
         venue.setCapacity(dto.getCapacity());
         venue.setVenueUrl(dto.getVenueUrl());
         venue.setAddress(address);
+        venue.setDescription(dto.getDescription());
         return venueRepository.save(venue);
     }
 

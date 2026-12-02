@@ -60,6 +60,7 @@ class VenueServiceTest {
         dto.setStreetName("Enghavevej");
         dto.setStreetNumber("40");
         dto.setZip("2100");
+        dto.setDescription("Legendarisk spillested på Vesterbro");
         return dto;
     }
 
@@ -182,6 +183,7 @@ class VenueServiceTest {
         assertEquals(1500, saved.getCapacity());
         assertTrue(saved.isActive());
         assertSame(realCity, saved.getAddress().getCity());
+        assertEquals("Legendarisk spillested på Vesterbro", saved.getDescription());
         verify(addressRepository).save(saved.getAddress());
     }
 
@@ -200,4 +202,6 @@ class VenueServiceTest {
         assertEquals(1, result.size());
         assertEquals("Vega", result.get(0).getName());
     }
+
+
 }
