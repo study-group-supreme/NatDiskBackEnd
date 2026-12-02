@@ -9,10 +9,10 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserDetailsService implements org.springframework.security.core.userdetails.UserDetailsService {
+public class NatdiskUserDetailsService implements org.springframework.security.core.userdetails.UserDetailsService {
     private NatdiskUserRepository natdiskUserRepository;
 
-    public UserDetailsService(NatdiskUserRepository natdiskUserRepository){
+    public NatdiskUserDetailsService(NatdiskUserRepository natdiskUserRepository){
         this.natdiskUserRepository = natdiskUserRepository;
     }
 
