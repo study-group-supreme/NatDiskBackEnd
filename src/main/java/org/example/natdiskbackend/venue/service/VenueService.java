@@ -105,4 +105,14 @@ public class VenueService {
         List<Venue> allActiveVenues = venueRepository.findAllByActive(active);
         return allActiveVenues;
     }
+
+    public Venue readVenueById(Integer id) {
+        Optional<Venue> foundVenue = venueRepository.findById(id);
+
+        if (foundVenue.isEmpty()) {
+            throw new IllegalArgumentException("Unknown venue id: " + id);
+        }
+
+        return foundVenue.get();
+    }
 }
