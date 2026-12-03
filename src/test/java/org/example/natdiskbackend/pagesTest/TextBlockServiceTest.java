@@ -9,17 +9,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class TextBlockServiceTest {
@@ -95,18 +92,7 @@ public class TextBlockServiceTest {
         verify(textBlockRepository).save(textBlockToBeUpdated);
     }
 
-    @Test
-    void deleteTextBlock_ShouldDeleteTextBlock() {
-        TextBlock textBlockToBeDeleted = new TextBlock();
-        textBlockToBeDeleted.setText("123");
-        textBlockToBeDeleted.setTitle("123");
-        textBlockToBeDeleted.setPage(new Page());
 
-        when(textBlockRepository.findById(1)).thenReturn(Optional.of(textBlockToBeDeleted));
-        textBlockService.deleteTextblockByTextBlockId(1);
-        verify(textBlockRepository).findById(1);
-        verify(textBlockRepository).delete(textBlockToBeDeleted);
-    }
 
     @Test
     void updateTextBlock_ThrowsIllegalArgumentException_whenTextIsNull() {
@@ -149,6 +135,19 @@ public class TextBlockServiceTest {
 
         verify(textBlockRepository, never()).save(any());
 
+    }
+
+    @Test
+    void deleteTextBlock_ShouldDeleteTextBlock() {
+        TextBlock textBlockToBeDeleted = new TextBlock();
+        textBlockToBeDeleted.setText("123");
+        textBlockToBeDeleted.setTitle("123");
+        textBlockToBeDeleted.setPage(new Page());
+
+        when(textBlockRepository.findById(1)).thenReturn(Optional.of(textBlockToBeDeleted));
+        textBlockService.deleteTextblockByTextBlockId(1);
+        verify(textBlockRepository).findById(1);
+        verify(textBlockRepository).delete(textBlockToBeDeleted);
     }
 
 
