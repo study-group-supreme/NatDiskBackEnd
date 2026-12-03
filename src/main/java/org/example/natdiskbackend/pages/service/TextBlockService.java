@@ -33,7 +33,7 @@ public class TextBlockService {
             throw new IllegalArgumentException("Textblock must contain text");
         }
         TextBlock existing = repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("TextBlock does not exist"));
+                .orElseThrow(() -> new EntityNotFoundException("TextBlock does not exist"));
         if (updated.getTitle() != null) {
             existing.setTitle(updated.getTitle());
         }
