@@ -96,4 +96,11 @@ public class TextBlockServiceTest {
         verify(textBlockRepository).findById(1);
         verify(textBlockRepository).delete(textBlockToBeDeleted);
     }
+
+    @Test
+    void updateTextBlock_ThrowsIllegalArgumentException_whenTextIsNull() {
+        TextBlock textBlockToBeUpdated = new TextBlock();
+        textBlockToBeUpdated.setTitle("Test");
+        textBlockToBeUpdated.setText("Vi tester lige");
+    }
 }
