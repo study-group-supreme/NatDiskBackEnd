@@ -1,6 +1,6 @@
 package org.example.natdiskbackend.venue.controller;
 
-import org.example.natdiskbackend.venue.dto.CreateVenueDto;
+import org.example.natdiskbackend.venue.dto.VenueDto;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.service.VenueService;
 import org.springframework.http.HttpStatus;
@@ -28,7 +28,7 @@ public class VenueController {
     }
 
     @PostMapping
-    public ResponseEntity<Venue> create(@RequestBody CreateVenueDto dto) {
+    public ResponseEntity<Venue> create(@RequestBody VenueDto dto) {
         Venue created = venueService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -48,5 +48,11 @@ public class VenueController {
     public ResponseEntity<Venue>
     readVenueById(@PathVariable Integer id) {
         return ResponseEntity.ok(venueService.readVenueById(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Venue> updateVenueById(@PathVariable Integer id, @RequestBody VenueDto venueDto){
+        Venue updatedVenue = venueService.update(venueDto, id);
+        return ResponseEntity.ok(updatedVenue);
     }
 }

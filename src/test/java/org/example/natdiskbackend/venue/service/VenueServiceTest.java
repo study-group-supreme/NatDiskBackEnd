@@ -1,10 +1,9 @@
 package org.example.natdiskbackend.venue.service;
 
-import org.example.natdiskbackend.address.model.Address;
 import org.example.natdiskbackend.address.model.City;
 import org.example.natdiskbackend.address.repository.AddressRepository;
 import org.example.natdiskbackend.address.repository.CityRepository;
-import org.example.natdiskbackend.venue.dto.CreateVenueDto;
+import org.example.natdiskbackend.venue.dto.VenueDto;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.junit.jupiter.api.Test;
@@ -53,8 +52,8 @@ class VenueServiceTest {
      * A valid venue DTO for testing
      * @return
      */
-    private CreateVenueDto validDto(){
-        CreateVenueDto dto = new CreateVenueDto();
+    private VenueDto validDto(){
+        VenueDto dto = new VenueDto();
         dto.setName("Vega");
         dto.setCapacity(1500);
         dto.setStreetName("Enghavevej");
@@ -70,7 +69,7 @@ class VenueServiceTest {
     @Test
     void create_ShouldThrow_WithBlankName(){
         // Arrange: use the valid dto, and break the name
-        CreateVenueDto dto = validDto();
+        VenueDto dto = validDto();
         dto.setName("  ");
 
         // Act + Assert: calling create must throw
@@ -87,7 +86,7 @@ class VenueServiceTest {
     @Test
     void create_ShouldThrow_WithZeroCapacity(){
         // Arrange: use the valid dto, and break the capacity
-        CreateVenueDto dto = validDto();
+        VenueDto dto = validDto();
         dto.setCapacity(0);
 
         // Act + Assert: calling create must throw
@@ -104,7 +103,7 @@ class VenueServiceTest {
     @Test
     void create_ShouldThrow_WithNullCapacity(){
         // Arrange: use the valid dto, and break the capacity
-        CreateVenueDto dto = validDto();
+        VenueDto dto = validDto();
         dto.setCapacity(null);
 
         // Act + Assert: calling create must throw and nothing should have been saved
@@ -123,7 +122,7 @@ class VenueServiceTest {
         // Arrange: pretend "Vega" already exists in the database
         when(venueRepository.existsByNameIgnoreCase("Vega")).thenReturn(true);
 
-        CreateVenueDto dto = validDto();
+        VenueDto dto = validDto();
 
         // Act + Assert: it throws and nothing is saved
         assertThrows(IllegalArgumentException.class, () -> venueService.create(dto));
@@ -138,7 +137,7 @@ class VenueServiceTest {
         // Arrange: pretend cityRepository.findByZip cannot find a city with this zip
         when(cityRepository.findByZip("2100")).thenReturn(Optional.empty());
 
-        CreateVenueDto dto = validDto();
+        VenueDto dto = validDto();
 
         // Act + Assert: it throws and nothing is saved
         assertThrows(IllegalArgumentException.class, () -> venueService.create(dto));
@@ -151,7 +150,7 @@ class VenueServiceTest {
     @Test
     void create_ShouldThrow_WithBlankZip(){
         // Arrange: use the valid dto, and break the zip
-        CreateVenueDto dto = validDto();
+        VenueDto dto = validDto();
         dto.setZip("");
 
         // Act + Assert: calling create must throw
@@ -169,7 +168,7 @@ class VenueServiceTest {
         realCity.setZip("2100");
         when(cityRepository.findByZip("2100")).thenReturn(Optional.of(realCity));
 
-        CreateVenueDto dto = validDto();
+        VenueDto dto = validDto();
 
         // Act
         venueService.create(dto);

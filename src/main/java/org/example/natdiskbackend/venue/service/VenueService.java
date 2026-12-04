@@ -4,7 +4,7 @@ import org.example.natdiskbackend.address.model.Address;
 import org.example.natdiskbackend.address.model.City;
 import org.example.natdiskbackend.address.repository.AddressRepository;
 import org.example.natdiskbackend.address.repository.CityRepository;
-import org.example.natdiskbackend.venue.dto.CreateVenueDto;
+import org.example.natdiskbackend.venue.dto.VenueDto;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.springframework.stereotype.Service;
@@ -35,7 +35,7 @@ public class VenueService {
      *
      * @param
      */
-    private void validate(CreateVenueDto dto) {
+    private void validate(VenueDto dto) {
         // Check: a name is required
         if (dto.getName() == null || dto.getName().isBlank()) {
             throw new IllegalArgumentException("Name is required");
@@ -48,6 +48,9 @@ public class VenueService {
         if (dto.getZip() == null || dto.getZip().isBlank()) {
             throw new IllegalArgumentException("Zip is required");
         }
+    }
+
+    private void noDuplicateNames(VenueDto dto){
         // Check: no duplicate names
         if (venueRepository.existsByNameIgnoreCase(dto.getName())) {
             throw new IllegalArgumentException("A Venue with this name already exists");
@@ -74,8 +77,9 @@ public class VenueService {
     }
 
     @Transactional
-    public Venue create(CreateVenueDto dto) {
+    public Venue create(VenueDto dto) {
         validate(dto);
+        noDuplicateNames(dto);
         City city = readCity(dto.getZip());
 
         Address address = new Address();
@@ -114,5 +118,16 @@ public class VenueService {
         }
 
         return foundVenue.get();
+    }
+
+    public Venue update(Integer id, VenueDto dto){
+        validate(dto);
+        if(cityRepository.findByZip(dto.getZip()).isEmpty()) {
+
+        }
+        City city = cityRepository.findByZip(dto.getZip()).get();
+        addressRepository.findFirstByStreetNameAndStreetNumberIgnoreCaseAndCity(dto.getStreetName(), dto.getStreetNumber(), city);
+        Venue venueToUpdate = readVenueById(id);
+
     }
 }
