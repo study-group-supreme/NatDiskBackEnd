@@ -1,5 +1,6 @@
 package org.example.natdiskbackend.pagesTest;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.example.natdiskbackend.pages.model.Page;
 import org.example.natdiskbackend.pages.model.TextBlock;
 import org.example.natdiskbackend.pages.repository.TextBlockRepository;
@@ -8,17 +9,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class TextBlockServiceTest {
@@ -65,6 +63,16 @@ public class TextBlockServiceTest {
     }
 
     @Test
+    void createTextBlock_ThrowsIllegalArgumentException_whenTextBlockTextIsBlank() {
+        TextBlock newTextBlock = new TextBlock();
+        newTextBlock.setTitle("Test");
+        newTextBlock.setText("   ");
+        newTextBlock.setPage(new Page());
+
+        assertThrows(IllegalArgumentException.class, () -> textBlockService.createTextBlock(newTextBlock));
+    }
+
+    @Test
     void updateTextBlock_ShouldUpdateTextBlock() {
         TextBlock textBlockToBeUpdated = new TextBlock();
         textBlockToBeUpdated.setText("test");
@@ -84,6 +92,51 @@ public class TextBlockServiceTest {
         verify(textBlockRepository).save(textBlockToBeUpdated);
     }
 
+
+
+    @Test
+    void updateTextBlock_ThrowsIllegalArgumentException_whenTextIsNull() {
+        TextBlock textBlockToBeUpdated = new TextBlock();
+        textBlockToBeUpdated.setTitle("Test");
+        textBlockToBeUpdated.setText(null);
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> textBlockService.updateTextBlock(1, textBlockToBeUpdated));
+
+        assertEquals("Textblock must contain text", exception.getMessage());
+
+    }
+
+    @Test
+    void updateTextBlock_ThrowsIllegalArgumentException_whenTextIsBlank() {
+        TextBlock textBlockToBeUpdated = new TextBlock();
+        textBlockToBeUpdated.setTitle("Test");
+        textBlockToBeUpdated.setText("  ");
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> textBlockService.updateTextBlock(1, textBlockToBeUpdated));
+
+        assertEquals("Textblock must contain text", exception.getMessage());
+
+    }
+
+    @Test
+    void updateTextBlock_ThrowsEntityNotFoundException_whenTextBlockDoesNotExist() {
+        TextBlock textBlockToBeUpdated = new TextBlock();
+        textBlockToBeUpdated.setTitle("Test");
+        textBlockToBeUpdated.setText("Vi tester");
+
+        when(textBlockRepository.findById(1)).thenReturn(Optional.empty());
+
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class,
+                () -> textBlockService.updateTextBlock(1, textBlockToBeUpdated));
+
+        assertEquals("TextBlock does not exist", exception.getMessage());
+
+        verify(textBlockRepository, never()).save(any());
+
+    }
+
     @Test
     void deleteTextBlock_ShouldDeleteTextBlock() {
         TextBlock textBlockToBeDeleted = new TextBlock();
@@ -96,4 +149,6 @@ public class TextBlockServiceTest {
         verify(textBlockRepository).findById(1);
         verify(textBlockRepository).delete(textBlockToBeDeleted);
     }
+
+
 }
