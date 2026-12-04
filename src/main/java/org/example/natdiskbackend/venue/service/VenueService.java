@@ -89,11 +89,30 @@ public class VenueService {
         venue.setCapacity(dto.getCapacity());
         venue.setVenueUrl(dto.getVenueUrl());
         venue.setAddress(address);
+        venue.setDescription(dto.getDescription());
         return venueRepository.save(venue);
+    }
+
+    /**
+     * Venue has an active flag. I assume all active venues is for the public display.
+     * @return
+     */
+    public List<Venue> readAllActive() {
+        return venueRepository.findByActiveTrue();
     }
 
     public List<Venue> getAllActiveVenues(boolean active) {
         List<Venue> allActiveVenues = venueRepository.findAllByActive(active);
         return allActiveVenues;
+    }
+
+    public Venue readVenueById(Integer id) {
+        Optional<Venue> foundVenue = venueRepository.findById(id);
+
+        if (foundVenue.isEmpty()) {
+            throw new IllegalArgumentException("Unknown venue id: " + id);
+        }
+
+        return foundVenue.get();
     }
 }
