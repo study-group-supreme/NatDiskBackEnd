@@ -23,6 +23,9 @@ public class Venue {
     @JoinColumn(name = "address_id")
     private Address address;
 
+    @Column(length = 2000)
+    private String description;
+
     public Venue() {}
 
     public Integer getId() {
@@ -71,5 +74,13 @@ public class Venue {
 
     public void setAddress(Address address) {
         this.address = address;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 }

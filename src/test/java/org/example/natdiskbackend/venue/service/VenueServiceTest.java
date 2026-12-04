@@ -14,6 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -59,6 +60,7 @@ class VenueServiceTest {
         dto.setStreetName("Enghavevej");
         dto.setStreetNumber("40");
         dto.setZip("2100");
+        dto.setDescription("Legendarisk spillested på Vesterbro");
         return dto;
     }
 
@@ -181,6 +183,43 @@ class VenueServiceTest {
         assertEquals(1500, saved.getCapacity());
         assertTrue(saved.isActive());
         assertSame(realCity, saved.getAddress().getCity());
+        assertEquals("Legendarisk spillested på Vesterbro", saved.getDescription());
         verify(addressRepository).save(saved.getAddress());
     }
+
+    /**
+     * Success case test for readAllActive()
+     */
+    @Test
+    void readAllActive_ShouldReturnActiveVenues_FromRepository() {
+        Venue vega = new Venue();
+        vega.setName("Vega");
+
+        when(venueRepository.findByActiveTrue()).thenReturn(List.of(vega));
+
+        List<Venue> result = venueService.readAllActive();
+
+        assertEquals(1, result.size());
+        assertEquals("Vega", result.get(0).getName());
+    }
+
+    @Test
+    void readById_ShouldReturnVenue_WhenIdExists() {
+        Venue vega = new Venue();
+        vega.setName("Vega");
+
+        when(venueRepository.findById(1)).thenReturn(Optional.of(vega));
+
+        Venue result = venueService.readVenueById(1);
+    }
+
+    @Test
+
+    void readById_ShouldThrow_WhenIdDoesNotExist() {
+        when(venueRepository.findById(99)).thenReturn(Optional.empty());
+
+        assertThrows(IllegalArgumentException.class, () -> venueService.readVenueById(99));
+    }
+
+
 }

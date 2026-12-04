@@ -10,6 +10,7 @@ public class CreateVenueDto {
     private String streetName;
     private String streetNumber;
     private String zip;
+    private String description;
 
     public CreateVenueDto() {}
 
@@ -59,5 +60,13 @@ public class CreateVenueDto {
 
     public void setZip(String zip) {
         this.zip = zip;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 }
