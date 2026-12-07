@@ -39,6 +39,7 @@ public class SecurityConfig {
                         .requestMatchers("/error", "/api/auth/**").permitAll()
                         .requestMatchers("/api/test-admin").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
+                        .requestMatchers(HttpMethod.POST,"/api/newsletter/post").permitAll()
                         .requestMatchers("/api/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 ).oauth2ResourceServer(oauth2 -> oauth2
