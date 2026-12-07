@@ -1,9 +1,8 @@
-package org.example.natdiskbackend.natdisk_user.config;
+package org.example.natdiskbackend.init_data;
 
 import org.example.natdiskbackend.natdisk_user.model.NatdiskUser;
 import org.example.natdiskbackend.natdisk_user.model.Role;
 import org.example.natdiskbackend.natdisk_user.repository.NatdiskUserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.Ordered;
@@ -13,13 +12,13 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Order(Ordered.LOWEST_PRECEDENCE)
-public class InitData implements CommandLineRunner {
+public class InitDataNatdiskUser implements CommandLineRunner {
     private String username;
     private String password;
     private NatdiskUserRepository natdiskUserRepository;
     private PasswordEncoder passwordEncoder;
 
-    public InitData(
+    public InitDataNatdiskUser(
             NatdiskUserRepository natdiskUserRepository,
             @Value("${init.username}") String username,
             @Value("${init.password}") String password,

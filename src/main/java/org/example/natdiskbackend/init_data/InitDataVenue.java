@@ -1,4 +1,4 @@
-package org.example.natdiskbackend.venue;
+package org.example.natdiskbackend.init_data;
 
 import org.example.natdiskbackend.address.model.Address;
 import org.example.natdiskbackend.address.model.City;
@@ -10,7 +10,6 @@ import org.example.natdiskbackend.events.repository.EventRepository;
 import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
-import org.example.natdiskbackend.venue.service.VenueService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -18,14 +17,14 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 @Order(4)
 @Component
-public class InnitDataVenue implements CommandLineRunner {
+public class InitDataVenue implements CommandLineRunner {
    private VenueRepository venueRepository;
    private AddressRepository addressRepository;
    private CityRepository cityRepository;
    private EventRepository eventRepository;
    private EventTypeRepository eventTypeRepository;
 
-    public InnitDataVenue(VenueRepository venueRepository, AddressRepository addressRepository, CityRepository cityRepository, EventRepository eventRepository, EventTypeRepository eventTypeRepository) {
+    public InitDataVenue(VenueRepository venueRepository, AddressRepository addressRepository, CityRepository cityRepository, EventRepository eventRepository, EventTypeRepository eventTypeRepository) {
         this.venueRepository = venueRepository;
         this.addressRepository = addressRepository;
         this.cityRepository = cityRepository;
@@ -36,14 +35,8 @@ public class InnitDataVenue implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        City city = new City();
-        city.setName("Græsted");
-        city.setZip("3230");
-
-        cityRepository.save(city);
-
         Address address = new Address();
-        address.setCity(city);
+        address.setCity(cityRepository.findByZip("3230").get());
         address.setStreetName("Breddam");
         address.setStreetNumber("3B");
         addressRepository.save(address);

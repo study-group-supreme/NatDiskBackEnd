@@ -1,4 +1,4 @@
-package org.example.natdiskbackend.pages;
+package org.example.natdiskbackend.init_data;
 
 import org.example.natdiskbackend.pages.model.Page;
 import org.example.natdiskbackend.pages.model.TextBlock;
@@ -7,8 +7,6 @@ import org.example.natdiskbackend.pages.repository.TextBlockRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 @Order(2)
