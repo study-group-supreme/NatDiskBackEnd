@@ -28,4 +28,16 @@ public class EventRestController {
         List<Event> allEvents = eventService.getAllEvents();
         return new ResponseEntity<>(allEvents, HttpStatus.OK);
     }
+
+    @GetMapping("/get/{id}")
+    public ResponseEntity<Event> getEventById(@PathVariable int id) {
+        return ResponseEntity.ok(eventService.getEventById(id));
+    }
+
+    @PutMapping("/put/{id}")
+    public ResponseEntity<Event> updateEventById(@PathVariable int id, @RequestBody Event event) {
+        return ResponseEntity.ok(eventService.updateEvent(id, event));
+    }
+
+
 }
