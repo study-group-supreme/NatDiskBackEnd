@@ -34,5 +34,10 @@ public class EventRestController {
         return ResponseEntity.ok(eventService.getEventById(id));
     }
 
+    @PutMapping("/put/{id}")
+    public ResponseEntity<Event> updateEventById(@PathVariable int id, @RequestBody Event event) {
+        return ResponseEntity.ok(eventService.updateEvent(id, event));
+    }
+
 
 }
