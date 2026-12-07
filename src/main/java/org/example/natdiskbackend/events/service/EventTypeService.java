@@ -19,6 +19,9 @@ public class EventTypeService {
             throw new IllegalArgumentException("Et tema skal have en title");
         if (eventType.getDescription() == null || eventType.getDescription().isEmpty())
             throw new IllegalArgumentException("Et tema skal have en beskrivelse");
+        if (eventTypeRepository.existsByTitleIgnoreCase(eventType.getTitle())) {
+            throw new IllegalArgumentException("Et tema med den titel findes allerede");
+        }
         return eventTypeRepository.save(eventType);
     }
 
