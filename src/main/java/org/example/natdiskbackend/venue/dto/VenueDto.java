@@ -3,7 +3,7 @@ package org.example.natdiskbackend.venue.dto;
 /**
  * only what the admin types in, no id, no active all new venues are set to active
  */
-public class CreateVenueDto {
+public class VenueDto {
     private String name;
     private Integer capacity;
     private String venueUrl;
@@ -12,7 +12,7 @@ public class CreateVenueDto {
     private String zip;
     private String description;
 
-    public CreateVenueDto() {}
+    public VenueDto() {}
 
     public String getName() {
         return name;

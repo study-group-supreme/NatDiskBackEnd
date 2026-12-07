@@ -1,6 +1,6 @@
 package org.example.natdiskbackend.venue.controller;
 
-import org.example.natdiskbackend.venue.dto.CreateVenueDto;
+import org.example.natdiskbackend.venue.dto.VenueDto;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.service.VenueService;
 import org.springframework.http.HttpStatus;
@@ -23,12 +23,12 @@ public class VenueController {
      * @return
      */
     @GetMapping
-    public ResponseEntity<List<Venue>> readAllActive() {
-        return ResponseEntity.ok(venueService.readAllActive());
+    public ResponseEntity<List<Venue>> getAllActive() {
+        return ResponseEntity.ok(venueService.getAllActive());
     }
 
     @PostMapping
-    public ResponseEntity<Venue> create(@RequestBody CreateVenueDto dto) {
+    public ResponseEntity<Venue> create(@RequestBody VenueDto dto) {
         Venue created = venueService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -47,6 +47,12 @@ public class VenueController {
     @GetMapping("/details/{id}")
     public ResponseEntity<Venue>
     readVenueById(@PathVariable Integer id) {
-        return ResponseEntity.ok(venueService.readVenueById(id));
+        return ResponseEntity.ok(venueService.getVenueById(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Venue> updateVenueById(@PathVariable Integer id, @RequestBody VenueDto venueDto){
+        Venue updatedVenue = venueService.update(id, venueDto);
+        return ResponseEntity.ok(updatedVenue);
     }
 }

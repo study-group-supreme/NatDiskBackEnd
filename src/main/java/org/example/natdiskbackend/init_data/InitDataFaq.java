@@ -1,4 +1,4 @@
-package org.example.natdiskbackend.pages;
+package org.example.natdiskbackend.init_data;
 
 import org.example.natdiskbackend.pages.model.Page;
 import org.example.natdiskbackend.pages.model.TextBlock;
@@ -10,11 +10,11 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Order(1)
-public class InnitDataFaq implements CommandLineRunner {
+public class InitDataFaq implements CommandLineRunner {
     private final TextBlockRepository textBlockRepository;
     private final PageRepository pageRepository;
 
-    public InnitDataFaq(TextBlockRepository textBlockRepository, PageRepository pageRepository) {
+    public InitDataFaq(TextBlockRepository textBlockRepository, PageRepository pageRepository) {
         this.textBlockRepository = textBlockRepository;
         this.pageRepository = pageRepository;
     }

@@ -4,7 +4,7 @@ import org.example.natdiskbackend.address.model.Address;
 import org.example.natdiskbackend.address.model.City;
 import org.example.natdiskbackend.address.repository.AddressRepository;
 import org.example.natdiskbackend.address.repository.CityRepository;
-import org.example.natdiskbackend.venue.dto.CreateVenueDto;
+import org.example.natdiskbackend.venue.dto.VenueDto;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.springframework.stereotype.Service;
@@ -35,7 +35,7 @@ public class VenueService {
      *
      * @param
      */
-    private void validate(CreateVenueDto dto) {
+    private void validate(VenueDto dto) {
         // Check: a name is required
         if (dto.getName() == null || dto.getName().isBlank()) {
             throw new IllegalArgumentException("Name is required");
@@ -48,6 +48,9 @@ public class VenueService {
         if (dto.getZip() == null || dto.getZip().isBlank()) {
             throw new IllegalArgumentException("Zip is required");
         }
+    }
+
+    private void noDuplicateNames(VenueDto dto){
         // Check: no duplicate names
         if (venueRepository.existsByNameIgnoreCase(dto.getName())) {
             throw new IllegalArgumentException("A Venue with this name already exists");
@@ -63,7 +66,7 @@ public class VenueService {
      * @param
      * @return
      */
-    private City readCity(String zip) {
+    private City getCity(String zip) {
         Optional<City> foundCity = cityRepository.findByZip(zip);
 
         if (foundCity.isEmpty()) {
@@ -73,16 +76,19 @@ public class VenueService {
         return foundCity.get();
     }
 
-    @Transactional
-    public Venue create(CreateVenueDto dto) {
-        validate(dto);
-        City city = readCity(dto.getZip());
+    private Address getOrCreateAddress(String streetName, String streetNumber, City city){
+        return addressRepository.findFirstByStreetNameIgnoreCaseAndStreetNumberIgnoreCaseAndCity(streetName,streetNumber,city)
+                .orElseGet(() -> addressRepository.save(new Address(streetName, streetNumber, city)));
 
-        Address address = new Address();
-        address.setStreetName(dto.getStreetName());
-        address.setStreetNumber(dto.getStreetNumber());
-        address.setCity(city);
-        addressRepository.save(address);
+    }
+
+    @Transactional
+    public Venue create(VenueDto dto) {
+        validate(dto);
+        noDuplicateNames(dto);
+        City city = getCity(dto.getZip());
+
+        Address address = getOrCreateAddress(dto.getStreetName(), dto.getStreetNumber(), city);
 
         Venue venue = new Venue();
         venue.setName(dto.getName());
@@ -97,7 +103,7 @@ public class VenueService {
      * Venue has an active flag. I assume all active venues is for the public display.
      * @return
      */
-    public List<Venue> readAllActive() {
+    public List<Venue> getAllActive() {
         return venueRepository.findByActiveTrue();
     }
 
@@ -106,7 +112,7 @@ public class VenueService {
         return allActiveVenues;
     }
 
-    public Venue readVenueById(Integer id) {
+    public Venue getVenueById(Integer id) {
         Optional<Venue> foundVenue = venueRepository.findById(id);
 
         if (foundVenue.isEmpty()) {
@@ -114,5 +120,29 @@ public class VenueService {
         }
 
         return foundVenue.get();
+    }
+
+    @Transactional
+    public Venue update(Integer id, VenueDto dto){
+        validate(dto);
+        String name = dto.getName().trim();
+        City city = getCity(dto.getZip());
+        Venue venueToUpdate = getVenueById(id);
+        if(!venueToUpdate.getName().equalsIgnoreCase(name)){
+            noDuplicateNames(dto);
+        }
+        Address address = getOrCreateAddress(dto.getStreetName(), dto.getStreetNumber(), city);
+
+
+        venueToUpdate.setName(name);
+        venueToUpdate.setAddress(address);
+        venueToUpdate.setCapacity(dto.getCapacity());
+        venueToUpdate.setDescription(dto.getDescription());
+        venueToUpdate.setVenueUrl(dto.getVenueUrl());
+
+        return venueRepository.save(venueToUpdate);
+
+
+
     }
 }
