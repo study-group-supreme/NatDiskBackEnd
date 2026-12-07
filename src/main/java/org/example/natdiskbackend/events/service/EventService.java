@@ -16,18 +16,25 @@ public class EventService {
         this.eventRepository = eventRepository;
     }
 
-    public Event createEvent(Event event) {
+    public void validate(Event event) {
+
         if (event.getTitle() == null || event.getTitle().isBlank()) {
             throw new IllegalArgumentException("Event must have a title");
         }
         if (event.getStartTime() == null) {
             throw new IllegalArgumentException("An event must have a start time");
         }
-        if (event.getStartTime().isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException("You cannot create an event that already took place");
-        }
         if (event.getVenue() == null) {
             throw new IllegalArgumentException("An event must have a venue assigned");
+        }
+    }
+
+    public Event createEvent(Event event) {
+
+        validate(event);
+
+        if (event.getStartTime().isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("You cannot create an event that already took place");
         }
         return eventRepository.save(event);
     }
@@ -43,15 +50,7 @@ public class EventService {
 
     public Event updateEvent(int id, Event event) {
 
-        if (event.getTitle() == null || event.getTitle().isBlank()) {
-            throw new IllegalArgumentException("Event must have a title");
-        }
-        if (event.getStartTime() == null) {
-            throw new IllegalArgumentException("An event must have a start time");
-        }
-        if (event.getVenue() == null) {
-            throw new IllegalArgumentException("An event must have a venue assigned");
-        }
+        validate(event);
 
         Event existing = eventRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Event does not exist"));
