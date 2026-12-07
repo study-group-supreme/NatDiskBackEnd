@@ -15,6 +15,11 @@ public class City {
 
     public City() {}
 
+    public City(String zip, String name) {
+        this.zip = zip;
+        this.name = name;
+    }
+
     public Integer getId() {
         return id;
     }
