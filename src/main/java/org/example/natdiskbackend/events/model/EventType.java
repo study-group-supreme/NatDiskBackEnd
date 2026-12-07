@@ -1,9 +1,6 @@
 package org.example.natdiskbackend.events.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class EventType {
@@ -11,6 +8,7 @@ public class EventType {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
     private String title;
+    @Column(length = 2000)
     private String description;
     private String playlistUrl;
 

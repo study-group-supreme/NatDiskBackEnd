@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.never;
 
 @ExtendWith(MockitoExtension.class)
 public class EventTypeServiceTest {
@@ -71,6 +72,18 @@ public class EventTypeServiceTest {
         eventType.setPlaylistUrl("test.com");
 
         assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(eventType));
+    }
+
+    @Test
+    void createEventType_ThrowsIllegalArgumentException_WhenTitleAlreadyExists() {
+        EventType eventType = new EventType();
+        eventType.setTitle("Wonderland");
+        eventType.setDescription("test123");
+
+        when(eventTypeRepository.existsByTitleIgnoreCase("Wonderland")).thenReturn(true);
+
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(eventType));
+        verify(eventTypeRepository, never()).save(eventType);
     }
 
 
