@@ -34,7 +34,7 @@ public class InitContentUrl implements CommandLineRunner {
             return;
         }
 
-        Page page = pageRepository.findById(1).orElse(null);
+        Page page = pageRepository.findById(3).orElse(null);
         Event event = eventRepository.findById(1).orElse(null);
         if (page == null || event == null) {
             return;   // nothing to link the pictures to yet
