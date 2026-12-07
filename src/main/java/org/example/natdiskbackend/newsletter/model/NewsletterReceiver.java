@@ -8,12 +8,12 @@ public class NewsletterReceiver {
     @Id
     private String email;
     private String name;
-    private int phoneNum;
+    private String phoneNum;
     @ManyToOne
     @JoinColumn(name = "city_id")
     private City city;
 
-    public NewsletterReceiver(String email, String name, int phoneNum, City city) {
+    public NewsletterReceiver(String email, String name, String phoneNum, City city) {
         this.email = email;
         this.name = name;
         this.phoneNum = phoneNum;
@@ -39,11 +39,11 @@ public class NewsletterReceiver {
         this.name = name;
     }
 
-    public int getPhoneNum() {
+    public String getPhoneNum() {
         return phoneNum;
     }
 
-    public void setPhoneNum(int phoneNum) {
+    public void setPhoneNum(String phoneNum) {
         this.phoneNum = phoneNum;
     }
 

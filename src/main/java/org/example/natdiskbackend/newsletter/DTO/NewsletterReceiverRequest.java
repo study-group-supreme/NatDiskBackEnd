@@ -7,6 +7,6 @@ public record NewsletterReceiverRequest(
         @NotBlank String name,
         @NotBlank @Email String email,
         @NotBlank String zip,
-       int phone
+       String phone
 ) {
 }
