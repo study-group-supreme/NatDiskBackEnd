@@ -13,14 +13,13 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
 
 
 @ExtendWith(MockitoExtension.class)
@@ -31,7 +30,7 @@ public class EventServiceTest {
     EventService eventService;
 
     @Test
-    void createEvent_createsEvent(){
+    void createEvent_createsEvent() {
         Event event = new Event();
         event.setDescription("123");
         event.setEventType(new EventType());
@@ -42,12 +41,13 @@ public class EventServiceTest {
         event.setVenue(new Venue());
 
         when(eventRepository.save(event)).thenReturn(event);
-      Event result = eventService.createEvent(event);
-      assertEquals(event, result);
-      verify(eventRepository).save(event);
+        Event result = eventService.createEvent(event);
+        assertEquals(event, result);
+        verify(eventRepository).save(event);
     }
+
     @Test
-    void createEvent_ThrowsIllegalArgumentException_WhenTitleIsNull(){
+    void createEvent_ThrowsIllegalArgumentException_WhenTitleIsNull() {
         Event event = new Event();
         event.setDescription("123");
         event.setEventType(new EventType());
@@ -59,8 +59,9 @@ public class EventServiceTest {
 
         assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
     }
+
     @Test
-    void createEvent_ThrowsIllegalArgumentException_WhenTitleIsBlank(){
+    void createEvent_ThrowsIllegalArgumentException_WhenTitleIsBlank() {
         Event event = new Event();
         event.setDescription("123");
         event.setEventType(new EventType());
@@ -72,6 +73,7 @@ public class EventServiceTest {
 
         assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
     }
+
     @Test
     void createEvent_ThrowsIllegalArgumentException_WhenGetStartTimeIsNotInTheFuture() {
         Event event = new Event();
@@ -86,8 +88,9 @@ public class EventServiceTest {
         assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
 
     }
+
     @Test
-    void createEvent_ThrowsIllegalArgumentException_WhenVenueIsNull(){
+    void createEvent_ThrowsIllegalArgumentException_WhenVenueIsNull() {
         Event event = new Event();
         event.setDescription("123");
         event.setEventType(new EventType());
@@ -99,6 +102,7 @@ public class EventServiceTest {
 
         assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
     }
+
     @Test
     void getAllEvents_ShouldFindAllEvents() {
         List<Event> events = List.of(
@@ -112,5 +116,31 @@ public class EventServiceTest {
         assertEquals(2, result.size());
         assertEquals(events, result);
         verify(eventRepository).findAll();
+    }
+
+    @Test
+    void updateEvent_ShouldSaveChangesToEvent() {
+
+        Event existing = new Event();
+        existing.setTitle("Testeren");
+        existing.setDescription("Vi tester");
+        existing.setStartTime(LocalDateTime.now().plusDays(30));
+        existing.setVenue(new Venue());
+
+        when(eventRepository.findById(1)).thenReturn(Optional.of(existing));
+        when(eventRepository.save(existing)).thenReturn(existing);
+
+        Event updated = new Event();
+        updated.setTitle("Ny titel");
+        updated.setDescription("Vi er færdige med at teste");
+        updated.setStartTime(LocalDateTime.now().plusDays(30));
+        updated.setVenue(new Venue());
+
+        Event result = eventService.updateEvent(1, updated);
+
+        assertEquals("Ny titel", result.getTitle());
+        assertEquals("Vi er færdige med at teste", result.getDescription());
+        verify(eventRepository).save(existing);
+
     }
 }

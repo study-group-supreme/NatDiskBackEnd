@@ -28,4 +28,6 @@ public class EventRestController {
         List<Event> allEvents = eventService.getAllEvents();
         return new ResponseEntity<>(allEvents, HttpStatus.OK);
     }
+
+
 }
