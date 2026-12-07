@@ -66,7 +66,7 @@ public class VenueService {
      * @param
      * @return
      */
-    private City readCity(String zip) {
+    private City getCity(String zip) {
         Optional<City> foundCity = cityRepository.findByZip(zip);
 
         if (foundCity.isEmpty()) {
@@ -76,7 +76,7 @@ public class VenueService {
         return foundCity.get();
     }
 
-    private Address findOrCreateAddress(String streetName, String streetNumber, City city){
+    private Address getOrCreateAddress(String streetName, String streetNumber, City city){
         return addressRepository.findFirstByStreetNameIgnoreCaseAndStreetNumberIgnoreCaseAndCity(streetName,streetNumber,city)
                 .orElseGet(() -> addressRepository.save(new Address(streetName, streetNumber, city)));
 
@@ -86,7 +86,7 @@ public class VenueService {
     public Venue create(VenueDto dto) {
         validate(dto);
         noDuplicateNames(dto);
-        City city = readCity(dto.getZip());
+        City city = getCity(dto.getZip());
 
         Address address = new Address();
         address.setStreetName(dto.getStreetName());
@@ -107,7 +107,7 @@ public class VenueService {
      * Venue has an active flag. I assume all active venues is for the public display.
      * @return
      */
-    public List<Venue> readAllActive() {
+    public List<Venue> getAllActive() {
         return venueRepository.findByActiveTrue();
     }
 
@@ -116,7 +116,7 @@ public class VenueService {
         return allActiveVenues;
     }
 
-    public Venue readVenueById(Integer id) {
+    public Venue getVenueById(Integer id) {
         Optional<Venue> foundVenue = venueRepository.findById(id);
 
         if (foundVenue.isEmpty()) {
@@ -129,12 +129,22 @@ public class VenueService {
     @Transactional
     public Venue update(Integer id, VenueDto dto){
         validate(dto);
-        City city = cityRepository.findByZip(dto.getZip()).get();
-        Venue venueToUpdate = readVenueById(id);
-        Address address = findOrCreateAddress(dto.getStreetName(), dto.getStreetNumber(), city);
-        if(!venueToUpdate.getName().equalsIgnoreCase(dto.getName().trim())){
+        String name = dto.getName().trim();
+        City city = getCity(dto.getZip());
+        Venue venueToUpdate = getVenueById(id);
+        if(!venueToUpdate.getName().equalsIgnoreCase(name)){
             noDuplicateNames(dto);
         }
+        Address address = getOrCreateAddress(dto.getStreetName(), dto.getStreetNumber(), city);
+
+
+        venueToUpdate.setName(name);
+        venueToUpdate.setAddress(address);
+        venueToUpdate.setCapacity(dto.getCapacity());
+        venueToUpdate.setDescription(dto.getDescription());
+        venueToUpdate.setVenueUrl(dto.getVenueUrl());
+
+        return venueRepository.save(venueToUpdate);
 
 
 

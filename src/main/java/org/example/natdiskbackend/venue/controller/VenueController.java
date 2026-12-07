@@ -24,7 +24,7 @@ public class VenueController {
      */
     @GetMapping
     public ResponseEntity<List<Venue>> readAllActive() {
-        return ResponseEntity.ok(venueService.readAllActive());
+        return ResponseEntity.ok(venueService.getAllActive());
     }
 
     @PostMapping
@@ -47,12 +47,12 @@ public class VenueController {
     @GetMapping("/details/{id}")
     public ResponseEntity<Venue>
     readVenueById(@PathVariable Integer id) {
-        return ResponseEntity.ok(venueService.readVenueById(id));
+        return ResponseEntity.ok(venueService.getVenueById(id));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Venue> updateVenueById(@PathVariable Integer id, @RequestBody VenueDto venueDto){
-        Venue updatedVenue = venueService.update(venueDto, id);
+        Venue updatedVenue = venueService.update(id, venueDto);
         return ResponseEntity.ok(updatedVenue);
     }
 }

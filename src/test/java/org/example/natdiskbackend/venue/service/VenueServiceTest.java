@@ -1,11 +1,13 @@
 package org.example.natdiskbackend.venue.service;
 
+import org.example.natdiskbackend.address.model.Address;
 import org.example.natdiskbackend.address.model.City;
 import org.example.natdiskbackend.address.repository.AddressRepository;
 import org.example.natdiskbackend.address.repository.CityRepository;
 import org.example.natdiskbackend.venue.dto.VenueDto;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -39,6 +41,9 @@ class VenueServiceTest {
     @Mock
     private VenueRepository venueRepository;
 
+    private City city;
+    private Venue existingVenue;
+
     /**
      * @InjectMocks creates a real VenueService,
      * and passes the three mocks into its constructor.
@@ -49,10 +54,26 @@ class VenueServiceTest {
     private VenueService venueService;
 
     /**
+     * A city and a Venue to work with in the tests
+     */
+    @BeforeEach
+    void setUp() {
+        city = new City();
+        city.setId(1);
+        city.setZip("2100");
+
+        existingVenue = new Venue();
+        existingVenue.setName("Vega");
+        existingVenue.setCapacity(1000);
+        existingVenue.setActive(true);
+    }
+
+    /**
      * A valid venue DTO for testing
+     *
      * @return
      */
-    private VenueDto validDto(){
+    private VenueDto validDto() {
         VenueDto dto = new VenueDto();
         dto.setName("Vega");
         dto.setCapacity(1500);
@@ -63,11 +84,12 @@ class VenueServiceTest {
         return dto;
     }
 
+
     /**
      * Test for rule: name is required
      */
     @Test
-    void create_ShouldThrow_WithBlankName(){
+    void create_ShouldThrow_WithBlankName() {
         // Arrange: use the valid dto, and break the name
         VenueDto dto = validDto();
         dto.setName("  ");
@@ -84,7 +106,7 @@ class VenueServiceTest {
      * Test for rule: capacity is above 0
      */
     @Test
-    void create_ShouldThrow_WithZeroCapacity(){
+    void create_ShouldThrow_WithZeroCapacity() {
         // Arrange: use the valid dto, and break the capacity
         VenueDto dto = validDto();
         dto.setCapacity(0);
@@ -101,7 +123,7 @@ class VenueServiceTest {
      * Test for rule: capacity may not be null
      */
     @Test
-    void create_ShouldThrow_WithNullCapacity(){
+    void create_ShouldThrow_WithNullCapacity() {
         // Arrange: use the valid dto, and break the capacity
         VenueDto dto = validDto();
         dto.setCapacity(null);
@@ -118,7 +140,7 @@ class VenueServiceTest {
      * Test for rule: venue names must be unique
      */
     @Test
-    void create_ShouldThrow_WithDuplicateName(){
+    void create_ShouldThrow_WithDuplicateName() {
         // Arrange: pretend "Vega" already exists in the database
         when(venueRepository.existsByNameIgnoreCase("Vega")).thenReturn(true);
 
@@ -133,7 +155,7 @@ class VenueServiceTest {
      * Test for rule: zipcode must exist
      */
     @Test
-    void create_ShouldThrow_WithUnknownZip(){
+    void create_ShouldThrow_WithUnknownZip() {
         // Arrange: pretend cityRepository.findByZip cannot find a city with this zip
         when(cityRepository.findByZip("2100")).thenReturn(Optional.empty());
 
@@ -148,7 +170,7 @@ class VenueServiceTest {
      * Test for rule: zip is required
      */
     @Test
-    void create_ShouldThrow_WithBlankZip(){
+    void create_ShouldThrow_WithBlankZip() {
         // Arrange: use the valid dto, and break the zip
         VenueDto dto = validDto();
         dto.setZip("");
@@ -190,13 +212,13 @@ class VenueServiceTest {
      * Success case test for readAllActive()
      */
     @Test
-    void readAllActive_ShouldReturnActiveVenues_FromRepository() {
+    void getAllActive_ShouldReturnActiveVenues_FromRepository() {
         Venue vega = new Venue();
         vega.setName("Vega");
 
         when(venueRepository.findByActiveTrue()).thenReturn(List.of(vega));
 
-        List<Venue> result = venueService.readAllActive();
+        List<Venue> result = venueService.getAllActive();
 
         assertEquals(1, result.size());
         assertEquals("Vega", result.get(0).getName());
@@ -209,16 +231,93 @@ class VenueServiceTest {
 
         when(venueRepository.findById(1)).thenReturn(Optional.of(vega));
 
-        Venue result = venueService.readVenueById(1);
+        Venue result = venueService.getVenueById(1);
     }
 
     @Test
-
     void readById_ShouldThrow_WhenIdDoesNotExist() {
         when(venueRepository.findById(99)).thenReturn(Optional.empty());
 
-        assertThrows(IllegalArgumentException.class, () -> venueService.readVenueById(99));
+        assertThrows(IllegalArgumentException.class, () -> venueService.getVenueById(99));
     }
 
+    @Test
+    void update_ShouldSaveChanges_WhenNameUnchanged() {
+        //Arrange already has city and venue in the setup
+        when(cityRepository.findByZip("2100")).thenReturn(Optional.of(city));
+        when(venueRepository.findById(1)).thenReturn(Optional.of(existingVenue));
+        Address existingAddress = new Address("Enghavevej", "40", city);
+        when(addressRepository.findFirstByStreetNameIgnoreCaseAndStreetNumberIgnoreCaseAndCity("Enghavevej", "40", city))
+                .thenReturn(Optional.of(existingAddress));
+
+        //Act changes capacity from 1000 to 1500
+        venueService.update(1, validDto());
+
+        //Assert
+        ArgumentCaptor<Venue> captor = ArgumentCaptor.forClass(Venue.class);
+        verify(venueRepository).save(captor.capture());
+        Venue saved = captor.getValue();
+
+        assertEquals(1500, saved.getCapacity());
+        assertTrue(saved.isActive());
+        assertSame(existingAddress, saved.getAddress());
+        assertEquals(saved.getName(), existingVenue.getName());
+        verify(venueRepository, never()).existsByNameIgnoreCase(any());
+        verify(addressRepository, never()).save(any());
+    }
+
+    @Test
+    void update_ShouldThrow_WhenNewNameAlreadyInUse() {
+        //Arrange pretending other venue already has name we want to update it to
+        when(cityRepository.findByZip("2100")).thenReturn(Optional.of(city));
+        when(venueRepository.findById(1)).thenReturn(Optional.of(existingVenue));
+        when(venueRepository.existsByNameIgnoreCase("Loppen")).thenReturn(true);
+
+        VenueDto dto = validDto();
+        dto.setName("Loppen");
+
+        //Act + Assert
+        assertThrows(IllegalArgumentException.class, () -> venueService.update(1, dto));
+        verify(venueRepository, never()).save(any());
+    }
+
+    @Test
+    void update_ShouldThrow_WhenIdDoesNotExist() {
+        //Arrange venue with invalid id cannot be updated
+        when(cityRepository.findByZip("2100")).thenReturn(Optional.of(city));
+        when(venueRepository.findById(99)).thenReturn(Optional.empty());
+
+        //Act+Assert
+        assertThrows(IllegalArgumentException.class, () -> venueService.update(99, validDto()));
+        verify(venueRepository, never()).save(any());
+    }
+
+    @Test
+    void update_ShouldCreateAddress_WhenAddressNotFound(){
+        //Arrange: Using adress that doesn't exist already
+        when(cityRepository.findByZip("2100")).thenReturn(Optional.of(city));
+        when(venueRepository.findById(1)).thenReturn(Optional.of(existingVenue));
+        when(addressRepository.findFirstByStreetNameIgnoreCaseAndStreetNumberIgnoreCaseAndCity("Enghavevej", "40", city))
+                .thenReturn(Optional.empty());
+        when(addressRepository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        //Act
+        venueService.update(1, validDto());
+
+        //Asser: a new address was saved
+        ArgumentCaptor<Address> captor = ArgumentCaptor.forClass(Address.class);
+        verify(addressRepository).save(captor.capture());
+        assertEquals("Enghavevej", captor.getValue().getStreetName());
+        assertSame(city, captor.getValue().getCity());
+    }
+
+    @Test
+    void update_ShouldThrow_WithBlankName(){
+        VenueDto dto = validDto();
+        dto.setName("  ");
+
+        assertThrows(IllegalArgumentException.class, () -> venueService.update(1, dto));
+        verify(venueRepository, never()).save(any());
+    }
 
 }

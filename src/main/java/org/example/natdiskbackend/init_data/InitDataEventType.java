@@ -8,10 +8,10 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 @Order(3)
 @Component
-public class InitDataEvents implements CommandLineRunner {
+public class InitDataEventType implements CommandLineRunner {
     private EventTypeRepository eventTypeRepository;
 
-    public InitDataEvents(EventTypeRepository eventTypeRepository, VenueRepository venueRepository) {
+    public InitDataEventType(EventTypeRepository eventTypeRepository, VenueRepository venueRepository) {
         this.eventTypeRepository = eventTypeRepository;
     }
 
