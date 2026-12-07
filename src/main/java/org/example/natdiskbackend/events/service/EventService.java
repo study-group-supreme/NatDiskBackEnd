@@ -36,6 +36,11 @@ public class EventService {
         return eventRepository.findAll();
     }
 
+    public Event getEventById(int id) {
+        return eventRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Event does not exist"));
+    }
+
     public Event updateEvent(int id, Event event) {
 
         if (event.getTitle() == null || event.getTitle().isBlank()) {

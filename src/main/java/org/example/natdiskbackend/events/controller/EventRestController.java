@@ -29,5 +29,10 @@ public class EventRestController {
         return new ResponseEntity<>(allEvents, HttpStatus.OK);
     }
 
+    @GetMapping("/get/{id}")
+    public ResponseEntity<Event> getEventById(@PathVariable int id) {
+        return ResponseEntity.ok(eventService.getEventById(id));
+    }
+
 
 }
