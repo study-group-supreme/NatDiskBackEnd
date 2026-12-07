@@ -88,11 +88,7 @@ public class VenueService {
         noDuplicateNames(dto);
         City city = getCity(dto.getZip());
 
-        Address address = new Address();
-        address.setStreetName(dto.getStreetName());
-        address.setStreetNumber(dto.getStreetNumber());
-        address.setCity(city);
-        addressRepository.save(address);
+        Address address = getOrCreateAddress(dto.getStreetName(), dto.getStreetNumber(), city);
 
         Venue venue = new Venue();
         venue.setName(dto.getName());

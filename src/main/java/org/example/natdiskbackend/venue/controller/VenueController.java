@@ -23,7 +23,7 @@ public class VenueController {
      * @return
      */
     @GetMapping
-    public ResponseEntity<List<Venue>> readAllActive() {
+    public ResponseEntity<List<Venue>> getAllActive() {
         return ResponseEntity.ok(venueService.getAllActive());
     }
 

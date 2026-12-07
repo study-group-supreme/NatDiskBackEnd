@@ -189,6 +189,7 @@ class VenueServiceTest {
         realCity.setId(1);
         realCity.setZip("2100");
         when(cityRepository.findByZip("2100")).thenReturn(Optional.of(realCity));
+        when(addressRepository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
 
         VenueDto dto = validDto();
 
