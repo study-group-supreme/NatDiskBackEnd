@@ -9,6 +9,7 @@ import org.example.natdiskbackend.pages.model.Page;
 import org.example.natdiskbackend.pages.repository.PageRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -61,7 +62,7 @@ public class ContentUrlService {
 
         return foundPage.get();
     }
-
+    //Validation for the dto
     private void validateDto(ContentUrlDto dto) {
         if (dto.title() == null || dto.title().isBlank()) {
             throw new IllegalArgumentException("A title is required");
@@ -72,5 +73,13 @@ public class ContentUrlService {
         if (dto.eventId() == null && dto.pageId() == null) {
             throw new IllegalArgumentException("Content must be linked to either a page or an event");
         }
+    }
+
+    public List<ContentUrl> getAllContentForEvent(Integer eventId){
+        return contentUrlRepository.findByEvent_id(eventId);
+    }
+
+    public List<ContentUrl> getAllContentForPage(Integer pageId){
+        return contentUrlRepository.findByPage_id(pageId);
     }
 }
