@@ -76,6 +76,12 @@ public class VenueService {
         return foundCity.get();
     }
 
+    private Address findOrCreateAddress(String streetName, String streetNumber, City city){
+        return addressRepository.findFirstByStreetNameIgnoreCaseAndStreetNumberIgnoreCaseAndCity(streetName,streetNumber,city)
+                .orElseGet(() -> addressRepository.save(new Address(streetName, streetNumber, city)));
+
+    }
+
     @Transactional
     public Venue create(VenueDto dto) {
         validate(dto);
@@ -120,14 +126,19 @@ public class VenueService {
         return foundVenue.get();
     }
 
+    @Transactional
     public Venue update(Integer id, VenueDto dto){
         validate(dto);
-        if(cityRepository.findByZip(dto.getZip()).isEmpty()) {
-
-        }
         City city = cityRepository.findByZip(dto.getZip()).get();
-        addressRepository.findFirstByStreetNameAndStreetNumberIgnoreCaseAndCity(dto.getStreetName(), dto.getStreetNumber(), city);
         Venue venueToUpdate = readVenueById(id);
+        Address address = findOrCreateAddress(dto.getStreetName(), dto.getStreetNumber(), city);
+        if(!venueToUpdate.getName().equalsIgnoreCase(dto.getName().trim())){
+            noDuplicateNames(dto);
+        }
+
+
+
+
 
     }
 }

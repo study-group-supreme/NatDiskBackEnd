@@ -21,6 +21,12 @@ public class Address {
 
     public Address() {}
 
+    public Address(String streetName, String streetNumber, City city) {
+        this.streetName = streetName;
+        this.streetNumber = streetNumber;
+        this.city = city;
+    }
+
     public Integer getId() {
         return id;
     }

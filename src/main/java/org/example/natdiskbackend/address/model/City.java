@@ -9,7 +9,7 @@ public class City {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(length = 10)
+    @Column(length = 10, unique = true)
     private String zip;
     private String name;
 
