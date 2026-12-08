@@ -1,12 +1,16 @@
 package org.example.natdiskbackend.eventTest;
 
+import org.example.natdiskbackend.events.dto.EventDto;
 import org.example.natdiskbackend.events.model.Event;
 import org.example.natdiskbackend.events.model.EventType;
 import org.example.natdiskbackend.events.repository.EventRepository;
+import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.example.natdiskbackend.events.service.EventService;
 import org.example.natdiskbackend.venue.model.Venue;
+import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -20,87 +24,78 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.*;
 
 
 @ExtendWith(MockitoExtension.class)
 public class EventServiceTest {
     @Mock
     EventRepository eventRepository;
+    @Mock
+    EventTypeRepository eventTypeRepository;
+    @Mock
+    VenueRepository venueRepository;
     @InjectMocks
     EventService eventService;
 
-    @Test
-    void createEvent_createsEvent() {
-        Event event = new Event();
-        event.setDescription("123");
-        event.setEventType(new EventType());
-        event.setSoldOut(false);
-        event.setStartTime(LocalDateTime.parse("2027-12-12T12:12"));
-        event.setTicketLink("1231231");
-        event.setTitle("1231231");
-        event.setVenue(new Venue());
+    private final LocalDateTime future = LocalDateTime.now().plusDays(30);
 
-        when(eventRepository.save(event)).thenReturn(event);
-        Event result = eventService.createEvent(event);
-        assertEquals(event, result);
-        verify(eventRepository).save(event);
+    @Test
+    void create_ShouldSaveEventWithFieldsFromDto() {
+        Venue venue = new Venue();
+        EventType eventType = new EventType();
+
+        when(venueRepository.findById(1)).thenReturn(Optional.of(venue));
+        when(eventTypeRepository.findById(2)).thenReturn(Optional.of(eventType));
+
+        EventDto dto = new EventDto("Wonderland Live", "Beskrivelse", future, "https://billet.dk", false, 2, 1);
+        ArgumentCaptor<Event> captor = ArgumentCaptor.forClass(Event.class);
+
+        eventService.create(dto);
+
+        verify(eventRepository).save(captor.capture());
+        Event saved = captor.getValue();
+        assertEquals("Wonderland Live", saved.getTitle());
+        assertEquals(future, saved.getStartTime());
+        assertEquals(venue, saved.getVenue());
+        assertEquals(eventType, saved.getEventType());
     }
 
     @Test
-    void createEvent_ThrowsIllegalArgumentException_WhenTitleIsNull() {
-        Event event = new Event();
-        event.setDescription("123");
-        event.setEventType(new EventType());
-        event.setSoldOut(false);
-        event.setStartTime(LocalDateTime.parse("2027-12-12T12:12"));
-        event.setTicketLink("1231231");
-        event.setTitle(null);
-        event.setVenue(new Venue());
+    void create_ShouldThrow_WhenTitleIdNull() {
+        EventDto dto = new EventDto(null, "Beskrivelse", future, null, false, null, 1);
 
-        assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
+        assertThrows(IllegalArgumentException.class, () -> eventService.create(dto));
     }
 
     @Test
-    void createEvent_ThrowsIllegalArgumentException_WhenTitleIsBlank() {
-        Event event = new Event();
-        event.setDescription("123");
-        event.setEventType(new EventType());
-        event.setSoldOut(false);
-        event.setStartTime(LocalDateTime.parse("2027-12-12T12:12"));
-        event.setTicketLink("1231231");
-        event.setTitle("");
-        event.setVenue(new Venue());
+    void create_ShouldThrow_WhenTitleIsBlank() {
+        EventDto dto = new EventDto("  ", "Beskrivelse", future, null, false, null, 1);
 
-        assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
+        assertThrows(IllegalArgumentException.class, () -> eventService.create(dto));
     }
 
     @Test
-    void createEvent_ThrowsIllegalArgumentException_WhenGetStartTimeIsNotInTheFuture() {
-        Event event = new Event();
-        event.setDescription("123");
-        event.setEventType(new EventType());
-        event.setSoldOut(false);
-        event.setStartTime(LocalDateTime.parse("2025-12-12T12:12"));
-        event.setTicketLink("1231231");
-        event.setTitle("123123");
-        event.setVenue(new Venue());
+    void create_ShouldThrow_WhenStartTimeIsInThePast() {
+        EventDto dto = new EventDto("Test", "Beskrivelse", LocalDateTime.now().minusDays(1), null, false, null, 1);
 
-        assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
-
+        assertThrows(IllegalArgumentException.class, () -> eventService.create(dto));
     }
 
     @Test
-    void createEvent_ThrowsIllegalArgumentException_WhenVenueIsNull() {
-        Event event = new Event();
-        event.setDescription("123");
-        event.setEventType(new EventType());
-        event.setSoldOut(false);
-        event.setStartTime(LocalDateTime.parse("2027-12-12T12:12"));
-        event.setTicketLink("1231231");
-        event.setTitle("1231232");
-        event.setVenue(null);
+    void create_ShouldThrow_WhenVenueIdIsNull() {
+        EventDto dto = new EventDto("Test", "Beskrivelse", future, null, false, null, null);
 
-        assertThrows(IllegalArgumentException.class, () -> eventService.createEvent(event));
+        assertThrows(IllegalArgumentException.class, () -> eventService.create(dto));
+    }
+
+    @Test
+    void create_ShouldThrow_WhenVenueIdIsUnknown() {
+        when(venueRepository.findById(99)).thenReturn(Optional.empty());
+        EventDto dto = new EventDto("Test", "Beskrivelse", future, null, false, null, 99);
+
+        assertThrows(IllegalArgumentException.class, () -> eventService.create(dto));
+        verify(eventRepository, never()).save(any(Event.class));
     }
 
     @Test
@@ -124,22 +119,21 @@ public class EventServiceTest {
         Event existing = new Event();
         existing.setTitle("Testeren");
         existing.setDescription("Vi tester");
-        existing.setStartTime(LocalDateTime.now().plusDays(30));
-        existing.setVenue(new Venue());
+        Venue venue = new Venue();
 
         when(eventRepository.findById(1)).thenReturn(Optional.of(existing));
         when(eventRepository.save(existing)).thenReturn(existing);
 
-        Event updated = new Event();
-        updated.setTitle("Ny titel");
-        updated.setDescription("Vi er færdige med at teste");
-        updated.setStartTime(LocalDateTime.now().plusDays(30));
-        updated.setVenue(new Venue());
+        when(eventRepository.findById(1)).thenReturn(Optional.of(existing));
+        when(venueRepository.findById(1)).thenReturn(Optional.of(venue));
+        when(eventRepository.save(existing)).thenReturn(existing);
+        EventDto dto = new EventDto("Ny titel", "Vi er færdige med at teste", future, null, false, null, 1);
 
-        Event result = eventService.updateEvent(1, updated);
+        Event result = eventService.update(1, dto);
 
         assertEquals("Ny titel", result.getTitle());
         assertEquals("Vi er færdige med at teste", result.getDescription());
+        assertNull(result.getEventType());
         verify(eventRepository).save(existing);
 
     }
