@@ -1,6 +1,7 @@
 package org.example.natdiskbackend.events.service;
 
 import org.example.natdiskbackend.events.model.EventType;
+import org.example.natdiskbackend.events.dto.EventTypeDto;
 import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.springframework.stereotype.Service;
 
@@ -15,14 +16,18 @@ public class EventTypeService {
         this.eventTypeRepository = eventTypeRepository;
     }
 
-    public EventType createEventType(EventType eventType) {
-        if (eventType.getTitle() == null || eventType.getTitle().isEmpty())
+    public EventType createEventType(EventTypeDto dto) {
+        if (dto.title() == null || dto.title().isBlank())
             throw new IllegalArgumentException("Et tema skal have en title");
-        if (eventType.getDescription() == null || eventType.getDescription().isEmpty())
+        if (dto.description() == null || dto.description().isBlank())
             throw new IllegalArgumentException("Et tema skal have en beskrivelse");
-        if (eventTypeRepository.existsByTitleIgnoreCase(eventType.getTitle())) {
+        if (eventTypeRepository.existsByTitleIgnoreCase(dto.title()))
             throw new IllegalArgumentException("Et tema med den titel findes allerede");
-        }
+
+        EventType eventType = new EventType();
+        eventType.setTitle(dto.title());
+        eventType.setDescription(dto.description());
+        eventType.setPlaylistUrl(dto.playlistUrl());
         return eventTypeRepository.save(eventType);
     }
 

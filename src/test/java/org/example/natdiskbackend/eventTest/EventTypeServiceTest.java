@@ -1,11 +1,12 @@
 package org.example.natdiskbackend.eventTest;
 
-import org.example.natdiskbackend.events.model.Event;
+import org.example.natdiskbackend.events.dto.EventTypeDto;
 import org.example.natdiskbackend.events.model.EventType;
 import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.example.natdiskbackend.events.service.EventTypeService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -17,6 +18,7 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.never;
+import static org.mockito.ArgumentMatchers.any;
 
 @ExtendWith(MockitoExtension.class)
 public class EventTypeServiceTest {
@@ -27,66 +29,55 @@ public class EventTypeServiceTest {
 
 
     @Test
-    void createEventType_shouldCreateNewEventType(){
-        EventType eventType = new EventType();
-        eventType.setTitle("test");
-        eventType.setDescription("tester123");
-        eventType.setPlaylistUrl("test.com");
+    void createEventType_ShouldSaveEventTypeWithFieldsFronDto() {
+        EventTypeDto dto = new EventTypeDto("test", "tester123", "https://test.com");
+        ArgumentCaptor<EventType> captor = ArgumentCaptor.forClass(EventType.class);
 
-        when(eventTypeRepository.save(eventType)).thenReturn(eventType);
+        eventTypeService.createEventType(dto);
 
-        EventType result = eventTypeService.createEventType(eventType);
-
-        assertEquals(result, eventType);
-        verify(eventTypeRepository).save(eventType);
+        verify(eventTypeRepository).save(captor.capture());
+        EventType saved = captor.getValue();
+        assertEquals("test", saved.getTitle());
+        assertEquals("tester123", saved.getDescription());
+        assertEquals("https://test.com", saved.getPlaylistUrl());
     }
-    @Test
-    void createEventType_ThrowsIllegalArgumentException_WhenTitleIsNull(){
-        EventType eventType = new EventType();
-        eventType.setTitle(null);
-        eventType.setDescription("tester123");
-        eventType.setPlaylistUrl("test.com");
 
-        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(eventType));
+    @Test
+    void createEventType_ThrowsIllegalArgumentException_WhenTitleIsNull() {
+        EventTypeDto dto = new EventTypeDto(null, "tester123", "https://test.com");
+
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(dto));
     }
-    @Test
-    void createEventType_ThrowsIllegalArgumentException_WhenTitleIsBlank(){
-        EventType eventType = new EventType();
-        eventType.setTitle("");
-        eventType.setDescription("tester123");
-        eventType.setPlaylistUrl("test.com");
 
-        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(eventType));
+    @Test
+    void createEventType_ThrowsIllegalArgumentException_WhenTitleIsBlank() {
+        EventTypeDto dto = new EventTypeDto("", "tester123", "https://test.com");
+
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(dto));
     }
-    @Test
-    void createEventType_ThrowsIllegalArgumentException_WhenDescriptionIsNull(){
-        EventType eventType = new EventType();
-        eventType.setTitle("test");
-        eventType.setDescription(null);
-        eventType.setPlaylistUrl("test.com");
 
-        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(eventType));
+    @Test
+    void createEventType_ThrowsIllegalArgumentException_WhenDescriptionIsNull() {
+        EventTypeDto dto = new EventTypeDto("test", null, "https://test.com");
+
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(dto));
     }
-    @Test
-    void createEventType_ThrowsIllegalArgumentException_WhenDescriptionIsBlank(){
-        EventType eventType = new EventType();
-        eventType.setTitle("test");
-        eventType.setDescription("");
-        eventType.setPlaylistUrl("test.com");
 
-        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(eventType));
+    @Test
+    void createEventType_ThrowsIllegalArgumentException_WhenDescriptionIsBlank() {
+        EventTypeDto dto = new EventTypeDto("test", "", "https://test.com");
+
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(dto));
     }
 
     @Test
     void createEventType_ThrowsIllegalArgumentException_WhenTitleAlreadyExists() {
-        EventType eventType = new EventType();
-        eventType.setTitle("Wonderland");
-        eventType.setDescription("test123");
+        EventTypeDto dto = new EventTypeDto("Wonderland", "test123", null);
 
         when(eventTypeRepository.existsByTitleIgnoreCase("Wonderland")).thenReturn(true);
 
-        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(eventType));
-        verify(eventTypeRepository, never()).save(eventType);
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(dto));
+        verify(eventTypeRepository, never()).save(any(EventType.class));
     }
 
     @Test
