@@ -7,7 +7,7 @@ import org.example.natdiskbackend.pages.model.Page;
 @Entity
 public class TextBlock {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     @Column(length = 5000)
     private String text;
