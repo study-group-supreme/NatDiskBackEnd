@@ -29,7 +29,7 @@ public class EventTypeServiceTest {
 
 
     @Test
-    void createEventType_ShouldSaveEventTypeWithFieldsFronDto() {
+    void createEventType_ShouldSaveEventTypeWithFieldsFromDto() {
         EventTypeDto dto = new EventTypeDto("test", "tester123", "https://test.com");
         ArgumentCaptor<EventType> captor = ArgumentCaptor.forClass(EventType.class);
 
