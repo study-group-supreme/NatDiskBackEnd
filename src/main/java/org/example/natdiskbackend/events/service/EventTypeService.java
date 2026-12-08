@@ -5,6 +5,7 @@ import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EventTypeService {
@@ -27,5 +28,14 @@ public class EventTypeService {
 
     public List<EventType> getAllEventTypes() {
         return eventTypeRepository.findAll();
+    }
+
+    public EventType getEventTypeById(int id) {
+        Optional<EventType> foundEventType = eventTypeRepository.findById(id);
+
+        if (foundEventType.isEmpty()) {
+            throw new IllegalArgumentException("Ukendt tema id: " + id);
+        }
+        return foundEventType.get();
     }
 }
