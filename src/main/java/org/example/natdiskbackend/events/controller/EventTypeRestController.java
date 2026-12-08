@@ -1,5 +1,6 @@
 package org.example.natdiskbackend.events.controller;
 
+import org.example.natdiskbackend.events.dto.EventTypeDto;
 import org.example.natdiskbackend.events.model.EventType;
 import org.example.natdiskbackend.events.service.EventTypeService;
 import org.springframework.http.HttpStatus;
@@ -18,10 +19,10 @@ public class EventTypeRestController {
         this.eventTypeService = eventTypeService;
     }
 
-    @PostMapping("/post")
-    public ResponseEntity<EventType> postEventType(@RequestBody EventType eventType) {
-        EventType eventTypeToBeCreated = eventTypeService.createEventType(eventType);
-        return new ResponseEntity<>(eventTypeToBeCreated, HttpStatus.CREATED);
+    @PostMapping()
+    public ResponseEntity<EventType> postEventType(@RequestBody EventTypeDto dto) {
+        EventType created = eventTypeService.createEventType(dto);
+        return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
 
     @GetMapping("/get")
