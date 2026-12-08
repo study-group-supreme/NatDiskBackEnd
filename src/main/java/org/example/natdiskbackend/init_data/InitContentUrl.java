@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-@Order(5)
+@Order(6)
 public class InitContentUrl implements CommandLineRunner {
 
     private final ContentUrlRepository contentUrlRepository;
