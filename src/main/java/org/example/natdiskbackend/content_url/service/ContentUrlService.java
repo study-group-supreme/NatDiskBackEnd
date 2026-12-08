@@ -43,7 +43,7 @@ public class ContentUrlService {
             contentUrl.setEventType(getEventType(dto.eventTypeId()));
         }
 
-            contentUrl.setTitle(dto.title());
+        contentUrl.setTitle(dto.title());
         contentUrl.setContentUrl(dto.contentUrl());
 
         return contentUrlRepository.save(contentUrl);
