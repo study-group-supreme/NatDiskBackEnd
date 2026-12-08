@@ -4,7 +4,9 @@ import org.example.natdiskbackend.content_url.dto.ContentUrlDto;
 import org.example.natdiskbackend.content_url.model.ContentUrl;
 import org.example.natdiskbackend.content_url.repository.ContentUrlRepository;
 import org.example.natdiskbackend.events.model.Event;
+import org.example.natdiskbackend.events.model.EventType;
 import org.example.natdiskbackend.events.repository.EventRepository;
+import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.example.natdiskbackend.pages.model.Page;
 import org.example.natdiskbackend.pages.repository.PageRepository;
 import org.springframework.stereotype.Service;
@@ -17,11 +19,13 @@ public class ContentUrlService {
     private final ContentUrlRepository contentUrlRepository;
     private final PageRepository pageRepository;
     private final EventRepository eventRepository;
+    private final EventTypeRepository eventTypeRepository;
 
-    public ContentUrlService(ContentUrlRepository contentUrlRepository, PageRepository pageRepository, EventRepository eventRepository) {
+    public ContentUrlService(ContentUrlRepository contentUrlRepository, PageRepository pageRepository, EventRepository eventRepository, EventTypeRepository eventTypeRepository) {
         this.contentUrlRepository = contentUrlRepository;
         this.pageRepository = pageRepository;
         this.eventRepository = eventRepository;
+        this.eventTypeRepository = eventTypeRepository;
     }
 
     public ContentUrl create(ContentUrlDto dto) {
@@ -35,7 +39,11 @@ public class ContentUrlService {
             contentUrl.setPage(getPage(dto.pageId()));
         }
 
-        contentUrl.setTitle(dto.title());
+        if (dto.eventTypeId() != null){
+            contentUrl.setEventType(getEventType(dto.eventTypeId()));
+        }
+
+            contentUrl.setTitle(dto.title());
         contentUrl.setContentUrl(dto.contentUrl());
 
         return contentUrlRepository.save(contentUrl);
@@ -63,6 +71,17 @@ public class ContentUrlService {
         return foundPage.get();
     }
 
+    //Helper method to get an eventType
+    private EventType getEventType(Integer id) {
+        Optional<EventType> foundEventType = eventTypeRepository.findById(id);
+
+        if (foundEventType.isEmpty()) {
+            throw new IllegalArgumentException("Unknown event-type-id: " + id);
+        }
+
+        return foundEventType.get();
+    }
+
     //Validation for the dto
     private void validateDto(ContentUrlDto dto) {
         if (dto.title() == null || dto.title().isBlank()) {
@@ -71,8 +90,8 @@ public class ContentUrlService {
         if (dto.contentUrl() == null || dto.contentUrl().isBlank()) {
             throw new IllegalArgumentException("Must contain a url for some content");
         }
-        if (dto.eventId() == null && dto.pageId() == null) {
-            throw new IllegalArgumentException("Content must be linked to either a page or an event");
+        if (dto.eventId() == null && dto.pageId() == null && dto.eventTypeId() == null) {
+            throw new IllegalArgumentException("Content must be linked to either a page, an event or an event type");
         }
     }
 
@@ -82,6 +101,10 @@ public class ContentUrlService {
 
     public List<ContentUrl> getAllContentForPage(Integer pageId) {
         return contentUrlRepository.findByPage_id(pageId);
+    }
+
+    public List<ContentUrl> getAllContentForEventType(Integer eventTypeId) {
+        return contentUrlRepository.findByEventType_id(eventTypeId);
     }
 
     public void delete(Integer id) {

@@ -4,6 +4,7 @@ public record ContentUrlDto(
         String title,
         String contentUrl,
         Integer pageId,
-        Integer eventId
+        Integer eventId,
+        Integer eventTypeId
 ) {
 }

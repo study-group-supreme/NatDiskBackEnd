@@ -2,7 +2,9 @@ package org.example.natdiskbackend.content_url.model;
 
 import jakarta.persistence.*;
 import org.example.natdiskbackend.events.model.Event;
+import org.example.natdiskbackend.events.model.EventType;
 import org.example.natdiskbackend.pages.model.Page;
+import org.hibernate.mapping.Join;
 
 @Entity
 public class ContentUrl {
@@ -24,13 +26,18 @@ public class ContentUrl {
     @JoinColumn(name = "event_id")
     private Event event;
 
+    @ManyToOne
+    @JoinColumn(name = "event_type_id")
+    private EventType eventType;
+
     public ContentUrl(){}
 
-    public ContentUrl(String title, String contentUrl, Page page, Event event) {
+    public ContentUrl(String title, String contentUrl, Page page, Event event, EventType eventType) {
         this.title = title;
         this.contentUrl = contentUrl;
         this.page = page;
         this.event = event;
+        this.eventType = eventType;
     }
 
     public Integer getId() {
@@ -71,5 +78,13 @@ public class ContentUrl {
 
     public void setEvent(Event event) {
         this.event = event;
+    }
+
+    public EventType getEventType() {
+        return eventType;
+    }
+
+    public void setEventType(EventType eventType) {
+        this.eventType = eventType;
     }
 }
