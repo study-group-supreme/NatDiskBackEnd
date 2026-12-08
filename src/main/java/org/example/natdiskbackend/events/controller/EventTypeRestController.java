@@ -19,6 +19,7 @@ public class EventTypeRestController {
         this.eventTypeService = eventTypeService;
     }
 
+    @PostMapping()
     public ResponseEntity<EventType> postEventType(@RequestBody EventTypeDto dto) {
         EventType created = eventTypeService.createEventType(dto);
         return new ResponseEntity<>(created, HttpStatus.CREATED);
