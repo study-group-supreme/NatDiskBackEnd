@@ -1,5 +1,6 @@
 package org.example.natdiskbackend.eventTest;
 
+import org.example.natdiskbackend.events.model.Event;
 import org.example.natdiskbackend.events.model.EventType;
 import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.example.natdiskbackend.events.service.EventTypeService;
@@ -8,6 +9,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
@@ -84,6 +87,25 @@ public class EventTypeServiceTest {
 
         assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(eventType));
         verify(eventTypeRepository, never()).save(eventType);
+    }
+
+    @Test
+    void getEventTypeById_ShouldReturnEventType_WhenIdExists() {
+        EventType eventType = new EventType();
+        eventType.setTitle("Wonderland");
+
+        when(eventTypeRepository.findById(1)).thenReturn(Optional.of(eventType));
+
+        EventType result = eventTypeService.getEventTypeById(1);
+
+        assertEquals(eventType, result);
+    }
+
+    @Test
+    void getEventTypeById_ShouldThrow_WhenIdDoesNotExist() {
+        when(eventTypeRepository.findById(99)).thenReturn(Optional.empty());
+
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.getEventTypeById(99));
     }
 
 

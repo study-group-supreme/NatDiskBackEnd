@@ -29,4 +29,10 @@ public class EventTypeRestController {
         List<EventType> allEventTypes = eventTypeService.getAllEventTypes();
         return new ResponseEntity<>(allEventTypes, HttpStatus.OK);
     }
+
+    @GetMapping("/get/{id}")
+    public ResponseEntity<EventType> getEventTypeById(@PathVariable int id) {
+        EventType eventType = eventTypeService.getEventTypeById(id);
+        return new ResponseEntity<>(eventType, HttpStatus.OK);
+    }
 }
