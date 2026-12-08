@@ -1,68 +1,120 @@
 package org.example.natdiskbackend.events.service;
 
-import jakarta.persistence.EntityNotFoundException;
+import org.example.natdiskbackend.events.dto.EventDto;
 import org.example.natdiskbackend.events.model.Event;
+import org.example.natdiskbackend.events.model.EventType;
 import org.example.natdiskbackend.events.repository.EventRepository;
+import org.example.natdiskbackend.events.repository.EventTypeRepository;
+import org.example.natdiskbackend.venue.model.Venue;
+import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EventService {
-    private EventRepository eventRepository;
+    private final EventRepository eventRepository;
+    private final EventTypeRepository eventTypeRepository;
+    private final VenueRepository venueRepository;
 
-    public EventService(EventRepository eventRepository) {
+    public EventService(EventRepository eventRepository, EventTypeRepository eventTypeRepository, VenueRepository venueRepository) {
         this.eventRepository = eventRepository;
+        this.eventTypeRepository = eventTypeRepository;
+        this.venueRepository = venueRepository;
     }
 
-    public void validate(Event event) {
-
-        if (event.getTitle() == null || event.getTitle().isBlank()) {
-            throw new IllegalArgumentException("Event must have a title");
+    public Event create(EventDto dto) {
+        validateDto(dto);
+        if (dto.startTime().isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("Event can't be made to start in the past");
         }
-        if (event.getStartTime() == null) {
-            throw new IllegalArgumentException("An event must have a start time");
-        }
-        if (event.getVenue() == null) {
-            throw new IllegalArgumentException("An event must have a venue assigned");
-        }
-    }
+        Event event = new Event();
 
-    public Event createEvent(Event event) {
-
-        validate(event);
-
-        if (event.getStartTime().isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException("You cannot create an event that already took place");
+        event.setTitle(dto.title().trim());
+        event.setDescription(dto.description());
+        event.setStartTime(dto.startTime());
+        event.setTicketLink(dto.ticketLink());
+        event.setSoldOut(dto.isSoldOut());
+        if (dto.eventTypeId() != null) {
+            event.setEventType(getEventType(dto.eventTypeId()));
         }
+        event.setVenue(getVenue(dto.venueId()));
+
         return eventRepository.save(event);
+    }
+
+    //Helper method to get venue
+    private Venue getVenue(Integer id) {
+        Optional<Venue> foundVenue = venueRepository.findById(id);
+
+        if (foundVenue.isEmpty()) {
+            throw new IllegalArgumentException("Unknown venue-id: " + id);
+        }
+
+        return foundVenue.get();
+    }
+
+    //Helper method to get event-type
+    private EventType getEventType(Integer id) {
+        Optional<EventType> foundEventType = eventTypeRepository.findById(id);
+
+        if (foundEventType.isEmpty()) {
+            throw new IllegalArgumentException("Unknown event-type-id: " + id);
+        }
+
+        return foundEventType.get();
+    }
+
+    public Event getEventById(Integer id) {
+        Optional<Event> foundEvent = eventRepository.findById(id);
+
+        if (foundEvent.isEmpty()) {
+            throw new IllegalArgumentException("Unknown event-id: " + id);
+        }
+
+        return foundEvent.get();
     }
 
     public List<Event> getAllEvents() {
         return eventRepository.findAll();
     }
 
-    public Event getEventById(int id) {
-        return eventRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Event does not exist"));
+    @Transactional
+    public Event update(Integer id, EventDto dto) {
+        validateDto(dto);
+
+        String title = dto.title().trim();
+        Venue venue = getVenue(dto.venueId());
+
+        Event eventToUpdate = getEventById(id);
+        if (dto.eventTypeId() != null) {
+            eventToUpdate.setEventType(getEventType(dto.eventTypeId()));
+        } else {
+            eventToUpdate.setEventType(null);
+        }
+        eventToUpdate.setTitle(title);
+        eventToUpdate.setDescription(dto.description());
+        eventToUpdate.setStartTime(dto.startTime());
+        eventToUpdate.setTicketLink(dto.ticketLink());
+        eventToUpdate.setSoldOut(dto.isSoldOut());
+
+        eventToUpdate.setVenue(venue);
+
+        return eventRepository.save(eventToUpdate);
     }
 
-    public Event updateEvent(int id, Event event) {
-
-        validate(event);
-
-        Event existing = eventRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Event does not exist"));
-
-        existing.setTitle(event.getTitle());
-        existing.setDescription(event.getDescription());
-        existing.setStartTime(event.getStartTime());
-        existing.setTicketLink(event.getTicketLink());
-        existing.setSoldOut(event.getSoldOut());
-        existing.setEventType(event.getEventType());
-        existing.setVenue(event.getVenue());
-
-        return eventRepository.save(existing);
+    private void validateDto(EventDto dto) {
+        if (dto.title() == null || dto.title().isBlank()) {
+            throw new IllegalArgumentException("Event must have a title");
+        }
+        if (dto.startTime() == null) {
+            throw new IllegalArgumentException("Event must have a date and start time");
+        }
+        if (dto.venueId() == null) {
+            throw new IllegalArgumentException("Event must have a venue");
+        }
     }
 }
