@@ -30,19 +30,19 @@ public class InitDataEvents implements CommandLineRunner {
 
         // ---------- GET VENUES (created in InitDataVenue) ----------
 
-        Venue lilleVega = venueRepository.findById(1L).get();
-        Venue foodSpace = venueRepository.findById(2L).get();
-        Venue langelinie = venueRepository.findById(3L).get();
+        Venue lilleVega = venueRepository.findById(1).get();
+        Venue foodSpace = venueRepository.findById(2).get();
+        Venue langelinie = venueRepository.findById(3).get();
         // 4 = Bartof Station (inactive, not used)
-        Venue banegaarden = venueRepository.findById(5L).get();
-        Venue turkis = venueRepository.findById(6L).get();
+        Venue banegaarden = venueRepository.findById(5).get();
+        Venue turkis = venueRepository.findById(6).get();
 
         // ---------- GET EVENT TYPES (created in InitDataEventType) ----------
 
-        EventType pornosoul = eventTypeRepository.findById(1L).get();
-        EventType wonderland = eventTypeRepository.findById(2L).get();
-        EventType kongFunk = eventTypeRepository.findById(3L).get();
-        EventType purpleRain = eventTypeRepository.findById(4L).get();
+        EventType pornosoul = eventTypeRepository.findById(1).get();
+        EventType wonderland = eventTypeRepository.findById(2).get();
+        EventType kongFunk = eventTypeRepository.findById(3).get();
+        EventType purpleRain = eventTypeRepository.findById(4).get();
 
         // ---------- EVENTS ----------
 
