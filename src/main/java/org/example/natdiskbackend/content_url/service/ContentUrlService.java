@@ -9,6 +9,8 @@ import org.example.natdiskbackend.events.repository.EventRepository;
 import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.example.natdiskbackend.pages.model.Page;
 import org.example.natdiskbackend.pages.repository.PageRepository;
+import org.example.natdiskbackend.venue.model.Venue;
+import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,12 +22,14 @@ public class ContentUrlService {
     private final PageRepository pageRepository;
     private final EventRepository eventRepository;
     private final EventTypeRepository eventTypeRepository;
+    private final VenueRepository venueRepository;
 
-    public ContentUrlService(ContentUrlRepository contentUrlRepository, PageRepository pageRepository, EventRepository eventRepository, EventTypeRepository eventTypeRepository) {
+    public ContentUrlService(ContentUrlRepository contentUrlRepository, PageRepository pageRepository, EventRepository eventRepository, EventTypeRepository eventTypeRepository, VenueRepository venueRepository) {
         this.contentUrlRepository = contentUrlRepository;
         this.pageRepository = pageRepository;
         this.eventRepository = eventRepository;
         this.eventTypeRepository = eventTypeRepository;
+        this.venueRepository = venueRepository;
     }
 
     public ContentUrl create(ContentUrlDto dto) {
@@ -43,7 +47,11 @@ public class ContentUrlService {
             contentUrl.setEventType(getEventType(dto.eventTypeId()));
         }
 
-            contentUrl.setTitle(dto.title());
+        if(dto.venueId() != null){
+            contentUrl.setVenue(getVenue(dto.venueId()));
+        }
+
+        contentUrl.setTitle(dto.title());
         contentUrl.setContentUrl(dto.contentUrl());
 
         return contentUrlRepository.save(contentUrl);
@@ -82,6 +90,17 @@ public class ContentUrlService {
         return foundEventType.get();
     }
 
+    //Helper method to get a venue
+    private Venue getVenue(Integer id){
+        Optional<Venue> foundVenue = venueRepository.findById(id);
+
+        if (foundVenue.isEmpty()){
+            throw new IllegalArgumentException("Unknown venue-id: " + id);
+        }
+
+        return foundVenue.get();
+    }
+
     //Validation for the dto
     private void validateDto(ContentUrlDto dto) {
         if (dto.title() == null || dto.title().isBlank()) {
@@ -90,8 +109,8 @@ public class ContentUrlService {
         if (dto.contentUrl() == null || dto.contentUrl().isBlank()) {
             throw new IllegalArgumentException("Must contain a url for some content");
         }
-        if (dto.eventId() == null && dto.pageId() == null && dto.eventTypeId() == null) {
-            throw new IllegalArgumentException("Content must be linked to either a page, an event or an event type");
+        if (dto.eventId() == null && dto.pageId() == null && dto.eventTypeId() == null && dto.venueId() == null) {
+            throw new IllegalArgumentException("Content must be linked to either a page, an event, a venue or an event type");
         }
     }
 
@@ -105,6 +124,10 @@ public class ContentUrlService {
 
     public List<ContentUrl> getAllContentForEventType(Integer eventTypeId) {
         return contentUrlRepository.findByEventType_id(eventTypeId);
+    }
+
+    public List<ContentUrl> getAllContentForVenue(Integer venueId){
+        return contentUrlRepository.findByVenue_id(venueId);
     }
 
     public void delete(Integer id) {

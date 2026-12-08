@@ -9,4 +9,5 @@ public interface ContentUrlRepository extends JpaRepository<ContentUrl, Integer>
     List<ContentUrl> findByPage_id(Integer pageId);
     List<ContentUrl> findByEvent_id(Integer eventId);
     List<ContentUrl> findByEventType_id(Integer eventTypeId);
+    List<ContentUrl> findByVenue_id(Integer venueId);
 }

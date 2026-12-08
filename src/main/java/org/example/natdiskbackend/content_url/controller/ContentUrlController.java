@@ -34,6 +34,11 @@ public class ContentUrlController {
         return ResponseEntity.ok(contentUrlService.getAllContentForEventType(id));
     }
 
+    @GetMapping("/venue/{id}")
+    public ResponseEntity<List<ContentUrl>> getAllContentForVenue(@PathVariable Integer id){
+        return ResponseEntity.ok(contentUrlService.getAllContentForVenue(id));
+    }
+
     @PostMapping
     public ResponseEntity<ContentUrl> create(@RequestBody ContentUrlDto dto){
         ContentUrl created = contentUrlService.create(dto);
