@@ -41,12 +41,12 @@ public class InitContentUrl implements CommandLineRunner {
         }
 
         contentUrlRepository.saveAll(List.of(
-                new ContentUrl("Stemning fra dansegulvet", "https://picsum.photos/id/1059/800/600", page, null),
-                new ContentUrl("Publikum til koncert", "https://picsum.photos/id/1050/800/600", page, null),
-                new ContentUrl("Lys over scenen", "https://picsum.photos/id/1082/800/600", page, null),
-                new ContentUrl("Eventplakat", "https://placehold.co/600x800?text=Eventplakat", null, event),
-                new ContentUrl("Billede fra sidste event", "https://picsum.photos/id/1011/800/600", null, event),
-                new ContentUrl("Både side og event", "https://picsum.photos/id/1015/800/600", page, event)
+                new ContentUrl("Stemning fra dansegulvet", "https://picsum.photos/id/1059/800/600", page, null, null),
+                new ContentUrl("Publikum til koncert", "https://picsum.photos/id/1050/800/600", page, null, null),
+                new ContentUrl("Lys over scenen", "https://picsum.photos/id/1082/800/600", page, null, null),
+                new ContentUrl("Eventplakat", "https://placehold.co/600x800?text=Eventplakat", null, event, null),
+                new ContentUrl("Billede fra sidste event", "https://picsum.photos/id/1011/800/600", null, event, null),
+                new ContentUrl("Både side og event", "https://picsum.photos/id/1015/800/600", page, event, null)
         ));
     }
 }
