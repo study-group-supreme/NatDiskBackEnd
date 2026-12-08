@@ -31,7 +31,7 @@ public class ContentUrlService {
             contentUrl.setEvent(getEvent(dto.eventId()));
         }
 
-        if (dto.pageId() != null){
+        if (dto.pageId() != null) {
             contentUrl.setPage(getPage(dto.pageId()));
         }
 
@@ -42,10 +42,10 @@ public class ContentUrlService {
     }
 
     //Helper method to get Event
-    private Event getEvent(Integer id){
+    private Event getEvent(Integer id) {
         Optional<Event> foundEvent = eventRepository.findById(id);
 
-        if(foundEvent.isEmpty()){
+        if (foundEvent.isEmpty()) {
             throw new IllegalArgumentException("Unknown event-id: " + id);
         }
 
@@ -53,15 +53,16 @@ public class ContentUrlService {
     }
 
     //Helper method to get page
-    private Page getPage(Integer id){
+    private Page getPage(Integer id) {
         Optional<Page> foundPage = pageRepository.findById(id);
 
-        if(foundPage.isEmpty()){
+        if (foundPage.isEmpty()) {
             throw new IllegalArgumentException("Unknown page-id: " + id);
         }
 
         return foundPage.get();
     }
+
     //Validation for the dto
     private void validateDto(ContentUrlDto dto) {
         if (dto.title() == null || dto.title().isBlank()) {
@@ -75,11 +76,18 @@ public class ContentUrlService {
         }
     }
 
-    public List<ContentUrl> getAllContentForEvent(Integer eventId){
+    public List<ContentUrl> getAllContentForEvent(Integer eventId) {
         return contentUrlRepository.findByEvent_id(eventId);
     }
 
-    public List<ContentUrl> getAllContentForPage(Integer pageId){
+    public List<ContentUrl> getAllContentForPage(Integer pageId) {
         return contentUrlRepository.findByPage_id(pageId);
+    }
+
+    public void delete(Integer id) {
+        if (!contentUrlRepository.existsById(id)) {
+            throw new IllegalArgumentException("Content with id: " + id + " doesn't exist");
+        }
+        contentUrlRepository.deleteById(id);
     }
 }

@@ -34,4 +34,10 @@ public class ContentUrlController {
         ContentUrl created = contentUrlService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Integer id){
+        contentUrlService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 }
