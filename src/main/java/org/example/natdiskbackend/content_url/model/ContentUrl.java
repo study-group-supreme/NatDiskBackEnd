@@ -5,6 +5,8 @@ import org.example.natdiskbackend.events.model.Event;
 import org.example.natdiskbackend.events.model.EventType;
 import org.example.natdiskbackend.pages.model.Page;
 import org.example.natdiskbackend.venue.model.Venue;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 public class ContentUrl {
@@ -18,12 +20,13 @@ public class ContentUrl {
     @Column(length = 1000)
     private String contentUrl;
 
-    @ManyToOne
+   @ManyToOne
     @JoinColumn(name = "page_id")
     private Page page;
 
-    @ManyToOne
+   @ManyToOne
     @JoinColumn(name = "event_id")
+   @OnDelete(action = OnDeleteAction.CASCADE)
     private Event event;
 
     @ManyToOne
