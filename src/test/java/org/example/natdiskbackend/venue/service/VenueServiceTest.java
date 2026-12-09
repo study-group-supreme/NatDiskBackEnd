@@ -210,16 +210,32 @@ class VenueServiceTest {
     }
 
     /**
-     * Success case test for readAllActive()
+     * Success case test for getVenuesByActive(true)
      */
     @Test
-    void getAllActive_ShouldReturnActiveVenues_FromRepository() {
+    void getVenuesByActive_ShouldReturnActiveVenues_WhenActiveIsTrue() {
         Venue vega = new Venue();
         vega.setName("Vega");
 
-        when(venueRepository.findByActiveTrue()).thenReturn(List.of(vega));
+        when(venueRepository.findAllByActive(true)).thenReturn(List.of(vega));
 
-        List<Venue> result = venueService.getAllActive();
+        List<Venue> result = venueService.getVenuesByActive(true);
+
+        assertEquals(1, result.size());
+        assertEquals("Vega", result.get(0).getName());
+    }
+
+    /**
+     * Success case test for getVenuesByActive(false)
+     */
+    @Test
+    void getVenuesByActive_ShouldReturnActiveVenues_WhenActiveIsFalse() {
+        Venue vega = new Venue();
+        vega.setName("Vega");
+
+        when(venueRepository.findAllByActive(false)).thenReturn(List.of(vega));
+
+        List<Venue> result = venueService.getVenuesByActive(false);
 
         assertEquals(1, result.size());
         assertEquals("Vega", result.get(0).getName());
