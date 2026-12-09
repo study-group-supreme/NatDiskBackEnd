@@ -10,7 +10,5 @@ public interface VenueRepository extends JpaRepository<Venue, Integer> {
     // this can be used for a duplicate name safeguard in the service, "vega" and "Vega" are the same venue
     boolean existsByNameIgnoreCase(String name);
 
-    List<Venue> findByActiveTrue();
-
     List<Venue> findAllByActive(boolean active);
 }

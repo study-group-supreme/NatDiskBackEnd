@@ -133,8 +133,19 @@ public class VenueService {
         venueToUpdate.setVenueUrl(dto.getVenueUrl());
 
         return venueRepository.save(venueToUpdate);
+    }
 
-
-
+    /**
+     * Archive/Restore
+     * It reuses getVenueById so an unknown venue id throws
+     * @param id
+     * @param active
+     * @return
+     */
+    @Transactional
+    public Venue setActive(Integer id, boolean active) {
+        Venue venue = getVenueById(id);
+        venue.setActive(active);
+        return venueRepository.save(venue);
     }
 }

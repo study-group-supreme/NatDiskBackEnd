@@ -229,16 +229,16 @@ class VenueServiceTest {
      * Success case test for getVenuesByActive(false)
      */
     @Test
-    void getVenuesByActive_ShouldReturnActiveVenues_WhenActiveIsFalse() {
+    void getVenuesByActive_ShouldReturnInactiveVenues_WhenActiveIsFalse() {
         Venue vega = new Venue();
-        vega.setName("Vega");
+        vega.setName("Bartof");
 
         when(venueRepository.findAllByActive(false)).thenReturn(List.of(vega));
 
         List<Venue> result = venueService.getVenuesByActive(false);
 
         assertEquals(1, result.size());
-        assertEquals("Vega", result.get(0).getName());
+        assertEquals("Bartof", result.get(0).getName());
     }
 
     @Test
@@ -249,6 +249,7 @@ class VenueServiceTest {
         when(venueRepository.findById(1)).thenReturn(Optional.of(vega));
 
         Venue result = venueService.getVenueById(1);
+        assertSame(vega, result);
     }
 
     @Test
@@ -335,6 +336,27 @@ class VenueServiceTest {
 
         assertThrows(IllegalArgumentException.class, () -> venueService.update(1, dto));
         verify(venueRepository, never()).save(any());
+    }
+
+    @Test
+    void setActive_ShouldArchiveVenue_WhenActiveIsFalse() {
+        Venue vega = new Venue();
+        vega.setActive(true);
+        when(venueRepository.findById(1)).thenReturn(Optional.of(vega));
+        when(venueRepository.save(any(Venue.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Venue result = venueService.setActive(1, false);
+
+        assertFalse(result.isActive());
+        verify(venueRepository).save(vega);
+    }
+
+    @Test
+    void setActive_ShouldThrow_WhenVenueIdIsUnknown() {
+        when(venueRepository.findById(99)).thenReturn(Optional.empty());
+
+        assertThrows(IllegalArgumentException.class, () -> venueService.setActive(99, false));
+        verify(venueRepository, never()).save(any(Venue.class));
     }
 
 }
