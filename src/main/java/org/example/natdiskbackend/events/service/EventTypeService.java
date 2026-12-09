@@ -71,7 +71,7 @@ public class EventTypeService {
         if (dto.title() == null || dto.title().isBlank()) {
             throw new IllegalArgumentException(("Event type must have a title"));
         }
-        if (dto.description() == null || dto.description().isBlank()); {
+        if (dto.description() == null || dto.description().isBlank()) {
             throw new IllegalArgumentException("Event type must have a description");
         }
     }

@@ -35,4 +35,11 @@ public class EventTypeRestController {
         EventType eventType = eventTypeService.getEventTypeById(id);
         return new ResponseEntity<>(eventType, HttpStatus.OK);
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<EventType> updateEventTypeById(@PathVariable int id, @RequestBody EventTypeDto eventTypeDto) {
+        return ResponseEntity.ok(eventTypeService.update(id, eventTypeDto));
+    }
+
+
 }
