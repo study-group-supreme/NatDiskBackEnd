@@ -47,7 +47,18 @@ public class EventTypeService {
 
     @Transactional
     public EventType update(Integer id, EventTypeDto dto) {
-        validateDto(dto)
+        validateDto(dto);
+
+        String title = dto.title().trim();
+        String description = dto.description().trim();
+
+        EventType eventTypeToUpdate = getEventTypeById(id);
+
+        eventTypeToUpdate.setTitle(title);
+        eventTypeToUpdate.setDescription(description);
+        eventTypeToUpdate.setPlaylistUrl(dto.playlistUrl());
+
+        return eventTypeRepository.save(eventTypeToUpdate);
 
     }
 
