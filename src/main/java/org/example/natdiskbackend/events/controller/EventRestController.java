@@ -42,7 +42,7 @@ public class EventRestController {
 
     @DeleteMapping("/{id}")
     public void deleteEvent(@PathVariable int id) {
-        eventService.deleteEvent(id);
+        eventService.delete(id);
     }
 
 }
