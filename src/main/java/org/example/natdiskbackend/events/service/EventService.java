@@ -121,7 +121,7 @@ public class EventService {
     }
 
 @Transactional
-    public void deleteEvent(Integer id) {
+    public void delete(Integer id) {
         if (!eventRepository.existsById(id)) {
             throw new EntityNotFoundException("The event was not found, and can therefore not be deleted");
         }
