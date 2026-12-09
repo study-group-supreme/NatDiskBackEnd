@@ -40,5 +40,9 @@ public class EventRestController {
         return ResponseEntity.ok(eventService.update(id, eventDto));
     }
 
+    @DeleteMapping("/{id}")
+    public void deleteEvent(@PathVariable int id) {
+        eventService.delete(id);
+    }
 
 }

@@ -15,6 +15,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -136,5 +137,14 @@ public class EventServiceTest {
         assertNull(result.getEventType());
         verify(eventRepository).save(existing);
 
+    }
+
+    @Test
+    void deleteEvent_ShouldDeleteEvent() {
+        when(eventRepository.existsById(1)).thenReturn(true);
+
+        eventService.deleteEvent(1);
+
+        verify(eventRepository).deleteById(1);
     }
 }
