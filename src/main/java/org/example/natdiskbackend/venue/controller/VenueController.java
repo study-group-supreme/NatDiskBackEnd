@@ -40,4 +40,17 @@ public class VenueController {
         Venue updatedVenue = venueService.update(id, venueDto);
         return ResponseEntity.ok(updatedVenue);
     }
+
+    /**
+     * PUT /api/venues/3/active?active=false    -> archive
+     * PUT /api/venues/3/active?active=true     -> restore
+     * @param id
+     * @param active
+     * @return
+     */
+    @PutMapping("/{id}/active")
+    public ResponseEntity<Venue> setVenueActive(@PathVariable Integer id, @RequestParam boolean active) {
+        return ResponseEntity.ok(venueService.setActive(id, active));
+    }
+
 }
