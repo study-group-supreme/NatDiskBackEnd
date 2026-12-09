@@ -1,5 +1,6 @@
 package org.example.natdiskbackend.events.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.example.natdiskbackend.events.dto.EventDto;
 import org.example.natdiskbackend.events.model.Event;
 import org.example.natdiskbackend.events.model.EventType;
@@ -7,6 +8,7 @@ import org.example.natdiskbackend.events.repository.EventRepository;
 import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.example.natdiskbackend.venue.model.Venue;
 import org.example.natdiskbackend.venue.repository.VenueRepository;
+import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -116,5 +118,12 @@ public class EventService {
         if (dto.venueId() == null) {
             throw new IllegalArgumentException("Event must have a venue");
         }
+    }
+
+    public void deleteEvent(Integer id) {
+        if (!eventRepository.existsById(id)) {
+            throw new EntityNotFoundException("The event was not found, and can therefore not be deleted");
+        }
+        eventRepository.deleteById(id);
     }
 }
