@@ -4,6 +4,7 @@ import org.example.natdiskbackend.events.model.EventType;
 import org.example.natdiskbackend.events.dto.EventTypeDto;
 import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,7 +17,7 @@ public class EventTypeService {
         this.eventTypeRepository = eventTypeRepository;
     }
 
-    public EventType createEventType(EventTypeDto dto) {
+    public EventType create(EventTypeDto dto) {
         if (dto.title() == null || dto.title().isBlank())
             throw new IllegalArgumentException("Et tema skal have en title");
         if (dto.description() == null || dto.description().isBlank())
@@ -42,5 +43,21 @@ public class EventTypeService {
             throw new IllegalArgumentException("Ukendt tema id: " + id);
         }
         return foundEventType.get();
+    }
+
+    @Transactional
+    public EventType update(Integer id, EventTypeDto dto) {
+        validateDto(dto)
+
+    }
+
+
+    private void validateDto(EventTypeDto dto) {
+        if (dto.title() == null || dto.title().isBlank()) {
+            throw new IllegalArgumentException(("Event type must have a title"));
+        }
+        if (dto.description() == null || dto.description().isBlank()); {
+            throw new IllegalArgumentException("Event type must have a description");
+        }
     }
 }
