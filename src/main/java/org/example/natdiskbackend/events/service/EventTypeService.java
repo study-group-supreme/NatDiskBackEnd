@@ -52,6 +52,10 @@ public class EventTypeService {
         String title = dto.title().trim();
         String description = dto.description().trim();
 
+        if (eventTypeRepository.existsByTitleIgnoreCaseAndIdNot(title, id)) {
+            throw new IllegalArgumentException("Et tema med den titel findes allerede");
+        }
+
         EventType eventTypeToUpdate = getEventTypeById(id);
 
         eventTypeToUpdate.setTitle(title);
