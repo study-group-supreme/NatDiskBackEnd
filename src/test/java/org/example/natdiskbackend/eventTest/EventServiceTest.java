@@ -143,7 +143,7 @@ public class EventServiceTest {
     void deleteEvent_ShouldDeleteEvent() {
         when(eventRepository.existsById(1)).thenReturn(true);
 
-        eventService.deleteEvent(1);
+        eventService.delete(1);
 
         verify(eventRepository).deleteById(1);
     }
