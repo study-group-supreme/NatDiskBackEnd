@@ -18,15 +18,6 @@ public class VenueController {
         this.venueService = venueService;
     }
 
-    /**
-     * A venue has an active flag. This assumes only active ones are publicly displayed.
-     * @return
-     */
-    @GetMapping
-    public ResponseEntity<List<Venue>> getAllActive() {
-        return ResponseEntity.ok(venueService.getAllActive());
-    }
-
     @PostMapping
     public ResponseEntity<Venue> create(@RequestBody VenueDto dto) {
         Venue created = venueService.create(dto);
@@ -38,7 +29,7 @@ public class VenueController {
         return ResponseEntity.ok(venueService.getVenuesByActive(active));
     }
 
-    @GetMapping("/details/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Venue>
     readVenueById(@PathVariable Integer id) {
         return ResponseEntity.ok(venueService.getVenueById(id));
