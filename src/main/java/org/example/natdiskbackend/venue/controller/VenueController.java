@@ -33,15 +33,9 @@ public class VenueController {
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    /**
-     * TODO: CLEANUP the /active endpoints
-     * @param active
-     * @return
-     */
-    @GetMapping("/{active}")
-    public ResponseEntity<List<Venue>> getAllActiveVenues(@PathVariable Boolean active){
-        List<Venue> allActiveVenues = venueService.getAllActiveVenues(active);
-        return new ResponseEntity<>(allActiveVenues, HttpStatus.OK);
+    @GetMapping
+    public ResponseEntity<List<Venue>> getVenues(@RequestParam(defaultValue = "true")boolean active) {
+        return ResponseEntity.ok(venueService.getVenuesByActive(active));
     }
 
     @GetMapping("/details/{id}")
