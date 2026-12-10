@@ -1,6 +1,5 @@
 package org.example.natdiskbackend.newsletter.controller;
 
-import io.netty.handler.codec.quic.QuicPathEvent;
 import jakarta.validation.Valid;
 import org.example.natdiskbackend.newsletter.DTO.NewsletterReceiverRequest;
 import org.example.natdiskbackend.newsletter.model.NewsletterReceiver;
