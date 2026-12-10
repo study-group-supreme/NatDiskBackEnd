@@ -99,17 +99,9 @@ public class VenueService {
         return venueRepository.save(venue);
     }
 
-    /**
-     * Venue has an active flag. I assume all active venues is for the public display.
-     * @return
-     */
-    public List<Venue> getAllActive() {
-        return venueRepository.findByActiveTrue();
-    }
 
-    public List<Venue> getAllActiveVenues(boolean active) {
-        List<Venue> allActiveVenues = venueRepository.findAllByActive(active);
-        return allActiveVenues;
+    public List<Venue> getVenuesByActive(boolean active) {
+        return venueRepository.findAllByActive(active);
     }
 
     public Venue getVenueById(Integer id) {
@@ -141,8 +133,19 @@ public class VenueService {
         venueToUpdate.setVenueUrl(dto.getVenueUrl());
 
         return venueRepository.save(venueToUpdate);
+    }
 
-
-
+    /**
+     * Archive/Restore
+     * It reuses getVenueById so an unknown venue id throws
+     * @param id
+     * @param active
+     * @return
+     */
+    @Transactional
+    public Venue setActive(Integer id, boolean active) {
+        Venue venue = getVenueById(id);
+        venue.setActive(active);
+        return venueRepository.save(venue);
     }
 }
