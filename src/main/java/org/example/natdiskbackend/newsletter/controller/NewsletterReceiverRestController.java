@@ -21,7 +21,7 @@ public class NewsletterReceiverRestController {
         this.newsletterReceiverService = newsletterReceiverService;
     }
 
-    @PostMapping("/post")
+    @PostMapping()
     public ResponseEntity<NewsletterReceiver> postNewsLetterReceiver(@Valid @RequestBody NewsletterReceiverRequest newsletterReceiver) {
         NewsletterReceiver receiverToBeCreated = newsletterReceiverService.saveReceiver(newsletterReceiver);
         return new ResponseEntity<>(receiverToBeCreated, HttpStatus.CREATED);
