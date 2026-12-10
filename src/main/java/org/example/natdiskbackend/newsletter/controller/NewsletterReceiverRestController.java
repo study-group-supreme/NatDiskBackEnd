@@ -1,6 +1,5 @@
 package org.example.natdiskbackend.newsletter.controller;
 
-import io.netty.handler.codec.quic.QuicPathEvent;
 import jakarta.validation.Valid;
 import org.example.natdiskbackend.newsletter.DTO.NewsletterReceiverRequest;
 import org.example.natdiskbackend.newsletter.model.NewsletterReceiver;
@@ -21,7 +20,7 @@ public class NewsletterReceiverRestController {
         this.newsletterReceiverService = newsletterReceiverService;
     }
 
-    @PostMapping("/post")
+    @PostMapping()
     public ResponseEntity<NewsletterReceiver> postNewsLetterReceiver(@Valid @RequestBody NewsletterReceiverRequest newsletterReceiver) {
         NewsletterReceiver receiverToBeCreated = newsletterReceiverService.saveReceiver(newsletterReceiver);
         return new ResponseEntity<>(receiverToBeCreated, HttpStatus.CREATED);

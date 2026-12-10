@@ -24,13 +24,13 @@ public class EventRestController {
         return new ResponseEntity<>(eventToBeCreated, HttpStatus.CREATED);
     }
 
-    @GetMapping("/get")
+    @GetMapping
     public ResponseEntity<List<Event>> getAllEvents() {
         List<Event> allEvents = eventService.getAllEvents();
         return new ResponseEntity<>(allEvents, HttpStatus.OK);
     }
 
-    @GetMapping("/get/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Event> getEventById(@PathVariable int id) {
         return ResponseEntity.ok(eventService.getEventById(id));
     }
