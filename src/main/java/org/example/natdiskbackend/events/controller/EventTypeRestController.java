@@ -26,7 +26,7 @@ public class EventTypeRestController {
 
     @GetMapping("/get")
     public ResponseEntity<List<EventType>> getAllEventTypes() {
-        List<EventType> allEventTypes = eventTypeService.getAllEventTypes();
+        List<EventType> allEventTypes = eventTypeService.getAllActiveEventTypes();
         return new ResponseEntity<>(allEventTypes, HttpStatus.OK);
     }
 

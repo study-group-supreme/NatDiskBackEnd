@@ -32,8 +32,8 @@ public class EventTypeService {
         return eventTypeRepository.save(eventType);
     }
 
-    public List<EventType> getAllEventTypes() {
-        return eventTypeRepository.findAll();
+    public List<EventType> getAllActiveEventTypes() {
+        return eventTypeRepository.findByActiveTrue();
     }
 
     public EventType getEventTypeById(int id) {
