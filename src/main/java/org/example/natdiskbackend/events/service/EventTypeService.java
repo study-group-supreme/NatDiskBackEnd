@@ -75,11 +75,11 @@ public class EventTypeService {
         }
     }
 
-    public void deactivate(int id) {
+    public EventType deactivate(int id) {
         EventType eventTypeToDeactivate = getEventTypeById(id);
 
         eventTypeToDeactivate.setActive(false);
 
-        eventTypeRepository.save(eventTypeToDeactivate);
+        return eventTypeRepository.save(eventTypeToDeactivate);
     }
 }

@@ -41,5 +41,10 @@ public class EventTypeRestController {
         return ResponseEntity.ok(eventTypeService.update(id, eventTypeDto));
     }
 
+    @PutMapping("/{id}/deactivate")
+    public ResponseEntity<EventType> deactivateEventType(@PathVariable int id) {
+        return ResponseEntity.ok(eventTypeService.deactivate(id));
+    }
+
 
 }
