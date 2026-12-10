@@ -127,4 +127,8 @@ public class EventService {
         }
         eventRepository.deleteById(id);
     }
+
+    public List<Event> getUpcomingEventsByVenue(Integer venueId) {
+        return eventRepository.findByVenueIdAndStartTimeAfterOrderByStartTimeAsc(venueId, LocalDateTime.now());
+    }
 }

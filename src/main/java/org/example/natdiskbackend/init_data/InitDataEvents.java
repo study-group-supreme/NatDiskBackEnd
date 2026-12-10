@@ -95,5 +95,15 @@ public class InitDataEvents implements CommandLineRunner {
         sommerfest.setVenue(banegaarden);
         sommerfest.setEventType(wonderland);
         eventRepository.save(sommerfest);
+
+        Event sommerfestLange = new Event();
+        sommerfest.setTitle("Pornosoul Langelinie");
+        sommerfest.setDescription("Langelinie smelter og glider i havet");
+        sommerfest.setStartTime(LocalDateTime.parse("2027-07-05T20:00"));
+        sommerfest.setTicketLink("https://example.com/tickets/sommerfest");
+        sommerfest.setSoldOut(false);
+        sommerfest.setVenue(langelinie);
+        sommerfest.setEventType(pornosoul);
+        eventRepository.save(sommerfestLange);
     }
 }
