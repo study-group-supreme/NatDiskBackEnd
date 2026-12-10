@@ -32,8 +32,8 @@ public class EventTypeService {
         return eventTypeRepository.save(eventType);
     }
 
-    public List<EventType> getAllEventTypes() {
-        return eventTypeRepository.findAll();
+    public List<EventType> getAllActiveEventTypes() {
+        return eventTypeRepository.findByActiveTrue();
     }
 
     public EventType getEventTypeById(int id) {
@@ -66,7 +66,6 @@ public class EventTypeService {
 
     }
 
-
     private void validateDto(EventTypeDto dto) {
         if (dto.title() == null || dto.title().isBlank()) {
             throw new IllegalArgumentException(("Event type must have a title"));
@@ -74,5 +73,13 @@ public class EventTypeService {
         if (dto.description() == null || dto.description().isBlank()) {
             throw new IllegalArgumentException("Event type must have a description");
         }
+    }
+
+    public EventType deactivate(int id) {
+        EventType eventTypeToDeactivate = getEventTypeById(id);
+
+        eventTypeToDeactivate.setActive(false);
+
+        return eventTypeRepository.save(eventTypeToDeactivate);
     }
 }

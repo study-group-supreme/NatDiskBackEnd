@@ -26,7 +26,7 @@ public class EventTypeRestController {
 
     @GetMapping("/get")
     public ResponseEntity<List<EventType>> getAllEventTypes() {
-        List<EventType> allEventTypes = eventTypeService.getAllEventTypes();
+        List<EventType> allEventTypes = eventTypeService.getAllActiveEventTypes();
         return new ResponseEntity<>(allEventTypes, HttpStatus.OK);
     }
 
@@ -39,6 +39,11 @@ public class EventTypeRestController {
     @PutMapping("/{id}")
     public ResponseEntity<EventType> updateEventTypeById(@PathVariable int id, @RequestBody EventTypeDto eventTypeDto) {
         return ResponseEntity.ok(eventTypeService.update(id, eventTypeDto));
+    }
+
+    @PutMapping("/{id}/deactivate")
+    public ResponseEntity<EventType> deactivateEventType(@PathVariable int id) {
+        return ResponseEntity.ok(eventTypeService.deactivate(id));
     }
 
 
