@@ -11,6 +11,9 @@ public class EventType {
     @Column(length = 2000)
     private String description;
     private String playlistUrl;
+    private boolean active = true;
+
+
 
     public EventType(String title, String description, String playlistUrl) {
         this.title = title;
@@ -51,5 +54,13 @@ public class EventType {
 
     public void setPlaylistUrl(String playlistUrl) {
         this.playlistUrl = playlistUrl;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }
