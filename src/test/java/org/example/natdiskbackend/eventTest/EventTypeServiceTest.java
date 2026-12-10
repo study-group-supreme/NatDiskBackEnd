@@ -29,11 +29,11 @@ public class EventTypeServiceTest {
 
 
     @Test
-    void createEventType_ShouldSaveEventTypeWithFieldsFromDto() {
+    void createEventType_ShouldSaveWithFieldsFromDto() {
         EventTypeDto dto = new EventTypeDto("test", "tester123", "https://test.com");
         ArgumentCaptor<EventType> captor = ArgumentCaptor.forClass(EventType.class);
 
-        eventTypeService.createEventType(dto);
+        eventTypeService.create(dto);
 
         verify(eventTypeRepository).save(captor.capture());
         EventType saved = captor.getValue();
@@ -43,40 +43,40 @@ public class EventTypeServiceTest {
     }
 
     @Test
-    void createEventType_ThrowsIllegalArgumentException_WhenTitleIsNull() {
+    void create_ThrowsIllegalArgumentException_WhenTitleIsNull() {
         EventTypeDto dto = new EventTypeDto(null, "tester123", "https://test.com");
 
-        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(dto));
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.create(dto));
     }
 
     @Test
-    void createEventType_ThrowsIllegalArgumentException_WhenTitleIsBlank() {
+    void create_ThrowsIllegalArgumentException_WhenTitleIsBlank() {
         EventTypeDto dto = new EventTypeDto("", "tester123", "https://test.com");
 
-        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(dto));
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.create(dto));
     }
 
     @Test
-    void createEventType_ThrowsIllegalArgumentException_WhenDescriptionIsNull() {
+    void create_ThrowsIllegalArgumentException_WhenDescriptionIsNull() {
         EventTypeDto dto = new EventTypeDto("test", null, "https://test.com");
 
-        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(dto));
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.create(dto));
     }
 
     @Test
-    void createEventType_ThrowsIllegalArgumentException_WhenDescriptionIsBlank() {
+    void create_ThrowsIllegalArgumentException_WhenDescriptionIsBlank() {
         EventTypeDto dto = new EventTypeDto("test", "", "https://test.com");
 
-        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(dto));
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.create(dto));
     }
 
     @Test
-    void createEventType_ThrowsIllegalArgumentException_WhenTitleAlreadyExists() {
+    void create_ThrowsIllegalArgumentException_WhenTitleAlreadyExists() {
         EventTypeDto dto = new EventTypeDto("Wonderland", "test123", null);
 
         when(eventTypeRepository.existsByTitleIgnoreCase("Wonderland")).thenReturn(true);
 
-        assertThrows(IllegalArgumentException.class, () -> eventTypeService.createEventType(dto));
+        assertThrows(IllegalArgumentException.class, () -> eventTypeService.create(dto));
         verify(eventTypeRepository, never()).save(any(EventType.class));
     }
 
