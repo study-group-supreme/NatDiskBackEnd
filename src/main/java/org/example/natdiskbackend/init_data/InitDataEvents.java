@@ -50,7 +50,7 @@ public class InitDataEvents implements CommandLineRunner {
         nytaar.setTitle("Wonderland Nytårsfest");
         nytaar.setDescription("Vi skyder det nye år ind med manér på Langelinie");
         nytaar.setStartTime(LocalDateTime.parse("2026-12-31T21:00"));
-        nytaar.setTicketLink("https://example.com/tickets/nytaar");
+        nytaar.setTicketLink("https://natdisk.ticketbutler.io/da/e/natdisk-nytarsaften-2026/");
         nytaar.setSoldOut(false);
         nytaar.setVenue(langelinie);
         nytaar.setEventType(wonderland);
