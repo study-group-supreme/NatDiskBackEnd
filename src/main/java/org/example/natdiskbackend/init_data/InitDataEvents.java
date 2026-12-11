@@ -50,7 +50,7 @@ public class InitDataEvents implements CommandLineRunner {
         nytaar.setTitle("Wonderland Nytårsfest");
         nytaar.setDescription("Vi skyder det nye år ind med manér på Langelinie");
         nytaar.setStartTime(LocalDateTime.parse("2026-12-31T21:00"));
-        nytaar.setTicketLink("https://example.com/tickets/nytaar");
+        nytaar.setTicketLink("https://natdisk.ticketbutler.io/da/e/natdisk-nytarsaften-2026/");
         nytaar.setSoldOut(false);
         nytaar.setVenue(langelinie);
         nytaar.setEventType(wonderland);
@@ -95,5 +95,15 @@ public class InitDataEvents implements CommandLineRunner {
         sommerfest.setVenue(banegaarden);
         sommerfest.setEventType(wonderland);
         eventRepository.save(sommerfest);
+
+        Event sommerfestLange = new Event();
+        sommerfestLange.setTitle("Pornosoul Langelinie");
+        sommerfestLange.setDescription("Langelinie smelter og glider i havet");
+        sommerfestLange.setStartTime(LocalDateTime.parse("2027-07-05T20:00"));
+        sommerfestLange.setTicketLink("https://example.com/tickets/sommerfest");
+        sommerfestLange.setSoldOut(false);
+        sommerfestLange.setVenue(langelinie);
+        sommerfestLange.setEventType(pornosoul);
+        eventRepository.save(sommerfestLange);
     }
 }

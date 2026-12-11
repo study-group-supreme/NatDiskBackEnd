@@ -45,4 +45,9 @@ public class EventRestController {
         eventService.delete(id);
     }
 
+    @GetMapping("/venue/{venueId}")
+    public ResponseEntity<List<Event>> getUpcomingEventsByVenue(@PathVariable Integer venueId) {
+        return ResponseEntity.ok(eventService.getUpcomingEventsByVenue(venueId));
+    }
+
 }

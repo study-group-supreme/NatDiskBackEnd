@@ -8,6 +8,8 @@ import org.example.natdiskbackend.events.repository.EventRepository;
 import org.example.natdiskbackend.events.repository.EventTypeRepository;
 import org.example.natdiskbackend.pages.model.Page;
 import org.example.natdiskbackend.pages.repository.PageRepository;
+import org.example.natdiskbackend.venue.model.Venue;
+import org.example.natdiskbackend.venue.repository.VenueRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -22,15 +24,18 @@ public class InitContentUrl implements CommandLineRunner {
     private final PageRepository pageRepository;
     private final EventRepository eventRepository;
     private final EventTypeRepository eventTypeRepository;
+    private final VenueRepository venueRepository;
 
     public InitContentUrl(ContentUrlRepository contentUrlRepository,
                           PageRepository pageRepository,
                           EventRepository eventRepository,
-                          EventTypeRepository eventTypeRepository) {
+                          EventTypeRepository eventTypeRepository,
+                          VenueRepository venueRepository) {
         this.contentUrlRepository = contentUrlRepository;
         this.pageRepository = pageRepository;
         this.eventRepository = eventRepository;
         this.eventTypeRepository = eventTypeRepository;
+        this.venueRepository = venueRepository;
     }
 
     @Override
@@ -52,6 +57,9 @@ public class InitContentUrl implements CommandLineRunner {
         // ---------- EVENTS (created in InitDataEvents) ----------
         Event nytaar = eventRepository.findById(1).get();
 
+        // ---------- VENUES (created in InitDataVenue) ----------
+        Venue langelinie = venueRepository.findById(3).get();
+
         contentUrlRepository.saveAll(List.of(
                 // Om os
                 new ContentUrl("Stemning fra dansegulvet", baseUrl + "200000032-ce6ecce6f0/20240323_232713.jpeg?ph=e3069ee91d", aboutUs, null, null, null),
@@ -69,7 +77,13 @@ public class InitContentUrl implements CommandLineRunner {
                 new ContentUrl("Wonderland dansegulv", baseUrl + "200000043-0fe890fe8b/700/20241027_000213.webp?ph=e3069ee91d", null, null, wonderland, null),
 
                 // Event type: Kong Funk
-                new ContentUrl("Kong Funk stemning", baseUrl + "200000035-9cb6c9cb6e/700/20241019_233125.webp?ph=e3069ee91d", null, null, kongFunk, null)
+                new ContentUrl("Kong Funk stemning", baseUrl + "200000035-9cb6c9cb6e/700/20241019_233125.webp?ph=e3069ee91d", null, null, kongFunk, null),
+
+                // Venue: Langelinie Pavillonen
+                new ContentUrl("Langelinie udefra", "https://i.imgur.com/ilJV7Ve.jpeg", null, null, null, langelinie),
+                new ContentUrl("Festsalen", "https://i.imgur.com/4S5zb62.jpeg", null, null, null, langelinie),
+                new ContentUrl("Udsigt over havnen", "https://i.imgur.com/IRcscf2.jpeg", null, null, null, langelinie)
         ));
+
     }
 }
