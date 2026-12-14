@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class NatDiskBackEndApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(NatDiskBackEndApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(NatDiskBackEndApplication.class, args);
+    }
 
 }

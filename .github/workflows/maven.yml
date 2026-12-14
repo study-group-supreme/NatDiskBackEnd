@@ -22,14 +22,4 @@ jobs:
           cache: maven
 
       - name: Build and test with Maven
-        env:
-          SPRING_PROFILES_ACTIVE: test
-          DATABASE_URL: jdbc:mysql://localhost:3306/natdisk
-          DATABASE_USERNAME: root
-          DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
-          JWT_SECRET: ${{ secrets.JWT_SECRET }}
-          TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
-          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
-          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
-          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
         run: mvn -B clean package --file pom.xml
