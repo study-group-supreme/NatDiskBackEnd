@@ -11,6 +11,7 @@ public class Event {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String title;
+    @Column(length = 2000)
     private String description;
     private LocalDateTime startTime;
     private String ticketLink;
